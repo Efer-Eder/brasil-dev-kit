@@ -51,7 +51,6 @@ svg.lucide{width:16px;height:16px;flex:none}
   background-size:48px 48px;background-position:center top;
   -webkit-mask-image:radial-gradient(ellipse 70% 60% at 30% 0%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 70% 60% at 30% 0%,#000 20%,transparent 75%)}
 
-/* nav */
 .nav{position:sticky;top:0;z-index:10;height:56px;background:rgba(11,12,14,.8);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
 .nav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .brand{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:14px;letter-spacing:-.01em;padding:4px;margin-left:-4px}
@@ -64,7 +63,6 @@ svg.lucide{width:16px;height:16px;flex:none}
 .nav-links a:hover{color:var(--text-1);background:var(--surface-hover)}
 .nav-links .icon-btn{width:32px;height:32px;padding:0;display:grid;place-items:center;border:1px solid var(--border);margin-left:8px}
 
-/* hero */
 .hero{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:40px;align-items:center;padding:88px 0 40px}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;line-height:16px;letter-spacing:.02em;color:var(--text-2);padding:4px 10px 4px 8px;border:1px solid var(--border);border-radius:999px;background:var(--surface-1)}
 .dot{width:6px;height:6px;border-radius:50%;background:var(--success);box-shadow:0 0 0 3px var(--success-subtle);flex:none}
@@ -73,7 +71,6 @@ svg.lucide{width:16px;height:16px;flex:none}
 .lead{margin-top:20px;max-width:600px;font-size:17px;line-height:28px;letter-spacing:-.005em;color:var(--text-2)}
 .hero-actions{margin-top:32px;display:flex;flex-wrap:wrap;gap:8px}
 
-/* terminal no hero */
 .term{border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface-1);overflow:hidden}
 .term-bar{height:32px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;border-bottom:1px solid var(--border-subtle);font:400 11px var(--mono);color:var(--text-3)}
 .term-bar .lights{display:flex;gap:6px}
@@ -81,7 +78,6 @@ svg.lucide{width:16px;height:16px;flex:none}
 .term pre{margin:0;padding:16px;font:400 12.5px/1.75 var(--mono);color:var(--text-2);overflow-x:auto;white-space:pre}
 .term .c{color:var(--text-3)}.term .k{color:var(--accent-text)}.term .s{color:#9FD3B7}.term .p{color:var(--text-1)}
 
-/* botões */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 14px;border-radius:var(--r-md);font-family:inherit;font-size:13px;font-weight:500;line-height:1;border:1px solid transparent;cursor:pointer;white-space:nowrap;transition:background var(--dur-fast),border-color var(--dur-fast),color var(--dur-fast)}
 .btn:active{transform:translateY(1px)}
 .btn:disabled{opacity:.4;cursor:default;transform:none}
@@ -93,7 +89,6 @@ svg.lucide{width:16px;height:16px;flex:none}
 .btn-ghost{background:transparent;color:var(--text-2)}
 .btn-ghost:hover{background:var(--surface-hover);color:var(--text-1)}
 
-/* seções */
 section{scroll-margin-top:72px}
 .sec{padding-top:96px}
 .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:24px}
@@ -102,7 +97,6 @@ section{scroll-margin-top:72px}
 .sec-head p{color:var(--text-2);font-size:14px;max-width:380px;text-align:right}
 .panel{border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface-1)}
 
-/* playground */
 .play{display:grid;grid-template-columns:320px minmax(0,1fr);overflow:hidden}
 .play-form{padding:20px;border-right:1px solid var(--border-subtle);display:flex;flex-direction:column;gap:16px}
 .tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
@@ -123,7 +117,6 @@ section{scroll-margin-top:72px}
 .out{margin:0;padding:16px;height:360px;overflow:auto;font:400 12.5px/1.7 var(--mono);color:var(--text-1);white-space:pre-wrap;word-break:break-word}
 .out .muted{color:var(--text-3)}
 
-/* tabela de rotas */
 .routes{width:100%;border-collapse:collapse;font-size:13px}
 .routes th{text-align:left;font:500 12px var(--mono);color:var(--text-3);padding:12px 16px;border-bottom:1px solid var(--border)}
 .routes td{padding:12px 16px;border-bottom:1px solid var(--border-subtle);color:var(--text-2);vertical-align:top}
@@ -132,7 +125,6 @@ section{scroll-margin-top:72px}
 .routes td:nth-child(2){font:400 12.5px var(--mono);color:var(--text-1);white-space:nowrap}
 .table-scroll{overflow-x:auto}
 
-/* cards de fonte e números */
 .grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .card{border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface-1);padding:20px;display:flex;flex-direction:column;gap:10px}
@@ -145,7 +137,6 @@ section{scroll-margin-top:72px}
 .fact b{display:block;font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .fact span{display:block;margin-top:4px;color:var(--text-2);font-size:13px;line-height:20px}
 
-/* sdk */
 .snip{position:relative;border:1px solid var(--border);border-radius:var(--r-md);background:var(--bg);overflow:hidden}
 .snip pre{margin:0;padding:14px 92px 14px 16px;overflow-x:auto;font:400 13px/1.7 var(--mono);color:var(--text-1);tab-size:2}
 .snip .copy{position:absolute;top:8px;right:8px;height:28px;padding:0 10px;font:500 12px var(--font);color:var(--text-2);background:var(--surface-2);border:1px solid var(--border);border-radius:6px;cursor:pointer;transition:color var(--dur-fast),border-color var(--dur-fast)}
@@ -157,7 +148,6 @@ section{scroll-margin-top:72px}
 .step h3{font-size:16px;line-height:24px;font-weight:600;letter-spacing:-.01em}
 .step p{margin-top:6px;margin-bottom:14px;color:var(--text-2);max-width:680px}
 
-/* estado */
 .state{overflow:hidden}
 .state li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;min-height:52px;padding:12px 20px;border-bottom:1px solid var(--border-subtle)}
 .state li:last-child{border-bottom:0}
@@ -166,7 +156,6 @@ section{scroll-margin-top:72px}
 .state .txt{color:var(--text-1)}
 .state .txt span{color:var(--text-2)}
 
-/* github */
 .gh{overflow:hidden}
 .gh-stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-bottom:1px solid var(--border-subtle)}
 .gh-stat{padding:20px;border-right:1px solid var(--border-subtle)}
@@ -198,7 +187,6 @@ section{scroll-margin-top:72px}
 .sk{display:inline-block;height:12px;width:48px;border-radius:var(--r-xs);background:var(--surface-2)}
 .gh-stat .sk{height:24px;width:40px;margin:4px 0}
 
-/* faq */
 .faq{overflow:hidden}
 .faq-i+.faq-i{border-top:1px solid var(--border-subtle)}
 .faq-i summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px;font-size:15px;font-weight:500;letter-spacing:-.01em;transition:background var(--dur-fast)}
@@ -211,7 +199,6 @@ section{scroll-margin-top:72px}
 .faq-i[open] .faq-ic::after{transform:rotate(0)}
 .faq-i p{padding:0 20px 18px;color:var(--text-2);max-width:720px}
 
-/* footer */
 .footer{margin-top:96px;border-top:1px solid var(--border);background:var(--surface-1)}
 .footer .wrap{padding-top:24px;padding-bottom:24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;font-size:13px;color:var(--text-3)}
 .footer .left{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
@@ -256,7 +243,6 @@ section{scroll-margin-top:72px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  /* o Ponto anima sempre; o resto respeita "reduzir movimento" */
   *:not(.ponto-ov,.ponto-svg,.ponto-svg *,.ponto-say,.ponto-bal,.ponto-bal *,.ponto-pulse,.ponto-hit,.ponto-inline,.ponto-inline *),*:not(.ponto-ov,.ponto-svg,.ponto-svg *,.ponto-say,.ponto-bal,.ponto-bal *,.ponto-pulse,.ponto-hit,.ponto-inline,.ponto-inline *)::before,*:not(.ponto-ov,.ponto-svg,.ponto-svg *,.ponto-say,.ponto-bal,.ponto-bal *,.ponto-pulse,.ponto-hit,.ponto-inline,.ponto-inline *)::after{transition-duration:0ms!important;animation:none!important}
 }
 </style>
@@ -548,7 +534,6 @@ validateCnpj('12.ABC.345/01DE-35'); // { valid: true, kind: 'alphanumeric', ... 
   input.addEventListener('input', syncRoute);
 
   function shorten(data) {
-    // Listas longas (municípios) mostram os primeiros itens para não travar a tela.
     if (Array.isArray(data) && data.length > 6) {
       return { total: data.length, primeiros: data.slice(0, 5), nota: 'lista cortada aqui; a API devolve todos os itens' };
     }
@@ -585,7 +570,6 @@ validateCnpj('12.ABC.345/01DE-35'); // { valid: true, kind: 'alphanumeric', ... 
       .then(() => { go.disabled = false; });
   });
 
-  // Widget do GitHub: dados via API própria (cache de 10 min no servidor).
   var REPO = 'https://github.com/Efer-Eder/brasil-dev-kit';
   function rel(iso) {
     var sec = Math.max(0, (Date.now() - new Date(iso).getTime()) / 1000);
