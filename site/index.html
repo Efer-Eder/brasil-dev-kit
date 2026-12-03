@@ -5,286 +5,523 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Brasil Dev Kit · efer.online</title>
 <meta name="description" content="Brasil Dev Kit: SDK TypeScript e API pública para CEP, UFs e municípios do IBGE, bancos, DDD, feriados nacionais e validação de CNPJ. Open source, MIT.">
-<meta name="theme-color" content="#0B0C0E">
-<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#F5F5F7">
+<meta name="color-scheme" content="light">
+<meta name="ponto-pagina" content="Brasil Dev Kit">
+<meta name="ponto-ola" content="Aqui você testa a API do Brasil Dev Kit de verdade, sem cadastro. Começa pelo CEP.">
 <link rel="canonical" href="https://efer.online/projeto/brasil-dev-kit/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='1' width='30' height='30' rx='8' fill='%2316171B' stroke='%23343640'/%3E%3Cpath d='M10.5 16.5h10a5 5 0 1 0-1.6 3.7' fill='none' stroke='%23EDEEF0' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='24' r='2.4' fill='%237377F0'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
-:root{
-  --bg:#0B0C0E;--surface-1:#111215;--surface-2:#16171B;--surface-3:#1C1D22;
-  --surface-hover:rgba(255,255,255,.035);
-  --border:rgba(255,255,255,.08);--border-subtle:rgba(255,255,255,.05);--border-strong:rgba(255,255,255,.14);
-  --text-1:#EDEEF0;--text-2:#A0A3AB;--text-3:#6C707A;--text-on-accent:#fff;
-  --accent:#7377F0;--accent-hover:#8487F3;--accent-press:#6266E0;--accent-subtle:rgba(115,119,240,.14);--accent-text:#A9ABF7;
-  --focus-ring:0 0 0 2px var(--bg),0 0 0 4px rgba(115,119,240,.65);
-  --success:#4CB782;--success-subtle:rgba(76,183,130,.14);--warning:#D9A54A;--warning-subtle:rgba(217,165,74,.14);
-  --danger:#E0646A;--danger-subtle:rgba(224,100,106,.14);--info:#5E9EDB;
-  --font:"Geist",Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:"Geist Mono",ui-monospace,"SF Mono",Consolas,monospace;
-  --r-xs:2px;--r-sm:4px;--r-md:8px;--r-lg:12px;
-  --dur-fast:120ms;--dur-base:200ms;--ease-out:cubic-bezier(.16,1,.3,1);
-  --content-max:1120px;--gutter:24px;
-  color-scheme:dark;
+
+:root {
+  color-scheme: light;
+  --bg: #F5F5F7; --surface: #FFFFFF; --surface-2: #FBFBFD;
+  --ink: #1D1D1F; --ink-2: #6E6E73; --ink-3: #86868B;
+  --line: rgba(0,0,0,0.08); --band: #1D1D1F;
+  --blue: #0066CC; --blue-hover: #0077ED; --blue-press: #0058B0; --blue-on-dark: #2997FF;
+  --blue-wash: rgba(0,102,204,0.12);
+  --green: #248A3D; --orange: #C93400; --red: #D70015;
+
+  --accent: #7377F0; --text-1: #1D1D1F; --text-2: #6E6E73; --text-3: #86868B;
+
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Consolas, monospace;
+  --r-pill: 9999px; --r-card: 28px; --r-menu: 22px; --r-inner: 16px; --r-sm: 8px;
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1); --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+
+  --glass-fill: rgb(255 255 255 / 0.66);
+  --glass-fill-hover: rgb(255 255 255 / 0.80);
+  --glass-fill-press: rgb(255 255 255 / 0.92);
+  --glass-blur: 8px; --glass-blur-panel: 28px; --glass-saturate: 1.9; --glass-brightness: 1.04;
+  --glass-edge: rgb(0 0 0 / 0.06); --glass-rim: rgb(255 255 255 / 0.95);
+  --glass-shadow: 0 8px 28px rgb(0 0 0 / 0.08), 0 1px 3px rgb(0 0 0 / 0.07);
+  --glass-glow: rgb(255 255 255 / 0.75);
+  --glass-menu-fill: rgb(250 250 252 / 0.94);
 }
-*,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--text-1);font-family:var(--font);font-size:14px;line-height:22px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-h1,h2,h3,p{margin:0}
-ul,ol{margin:0;padding:0;list-style:none}
-code{font:400 12.5px var(--mono);color:var(--text-1);background:var(--surface-2);border:1px solid var(--border);border-radius:var(--r-sm);padding:1px 5px}
-.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
-.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-fieldset{margin:0;padding:0;border:0;min-width:0}
-figure{margin:0}
-.wrap{max-width:calc(var(--content-max) + var(--gutter)*2);margin:0 auto;padding:0 var(--gutter)}
-:focus-visible{outline:none;box-shadow:var(--focus-ring);border-radius:var(--r-md)}
-.skip{position:absolute;left:16px;top:-48px;z-index:20;background:var(--surface-3);border:1px solid var(--border-strong);padding:8px 12px;border-radius:var(--r-md);font-size:13px}
-.skip:focus{top:12px}
-[data-lucide]{display:inline-block;width:16px;height:16px;flex:none}
-svg.lucide{width:16px;height:16px;flex:none}
-.backdrop{position:absolute;inset:0 0 auto 0;height:640px;pointer-events:none;z-index:-1;
-  background-image:linear-gradient(var(--border-subtle) 1px,transparent 1px),linear-gradient(90deg,var(--border-subtle) 1px,transparent 1px);
-  background-size:48px 48px;background-position:center top;
-  -webkit-mask-image:radial-gradient(ellipse 70% 60% at 30% 0%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 70% 60% at 30% 0%,#000 20%,transparent 75%)}
-
-.nav{position:sticky;top:0;z-index:10;height:56px;background:rgba(11,12,14,.8);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
-.nav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:14px;letter-spacing:-.01em;padding:4px;margin-left:-4px}
-.mark{position:relative;width:24px;height:24px;border-radius:7px;background:var(--surface-2);border:1px solid var(--border-strong);display:grid;place-items:center;font-size:14px;line-height:1;font-weight:600;padding-bottom:2px}
-.mark::after{content:"";position:absolute;right:3px;bottom:3px;width:4px;height:4px;border-radius:1px;background:var(--accent)}
-.brand .dim{color:var(--text-3);font-weight:500}
-.crumb{color:var(--text-3);font-weight:500}
-.nav-links{display:flex;align-items:center;gap:4px}
-.nav-links a{font-size:13px;font-weight:500;color:var(--text-2);padding:6px 10px;border-radius:var(--r-md);transition:color var(--dur-fast),background var(--dur-fast)}
-.nav-links a:hover{color:var(--text-1);background:var(--surface-hover)}
-.nav-links .icon-btn{width:32px;height:32px;padding:0;display:grid;place-items:center;border:1px solid var(--border);margin-left:8px}
-
-.hero{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:40px;align-items:center;padding:88px 0 40px}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;line-height:16px;letter-spacing:.02em;color:var(--text-2);padding:4px 10px 4px 8px;border:1px solid var(--border);border-radius:999px;background:var(--surface-1)}
-.dot{width:6px;height:6px;border-radius:50%;background:var(--success);box-shadow:0 0 0 3px var(--success-subtle);flex:none}
-.hero h1{margin-top:24px;font-size:52px;line-height:56px;letter-spacing:-.035em;font-weight:600}
-.hero h1 .soft{color:var(--text-3)}
-.lead{margin-top:20px;max-width:600px;font-size:17px;line-height:28px;letter-spacing:-.005em;color:var(--text-2)}
-.hero-actions{margin-top:32px;display:flex;flex-wrap:wrap;gap:8px}
-
-.term{border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface-1);overflow:hidden}
-.term-bar{height:32px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;border-bottom:1px solid var(--border-subtle);font:400 11px var(--mono);color:var(--text-3)}
-.term-bar .lights{display:flex;gap:6px}
-.term-bar .lights i{width:8px;height:8px;border-radius:50%;background:var(--surface-3);display:block}
-.term pre{margin:0;padding:16px;font:400 12.5px/1.75 var(--mono);color:var(--text-2);overflow-x:auto;white-space:pre}
-.term .c{color:var(--text-3)}.term .k{color:var(--accent-text)}.term .s{color:#9FD3B7}.term .p{color:var(--text-1)}
-
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 14px;border-radius:var(--r-md);font-family:inherit;font-size:13px;font-weight:500;line-height:1;border:1px solid transparent;cursor:pointer;white-space:nowrap;transition:background var(--dur-fast),border-color var(--dur-fast),color var(--dur-fast)}
-.btn:active{transform:translateY(1px)}
-.btn:disabled{opacity:.4;cursor:default;transform:none}
-.btn-primary{background:var(--accent);color:var(--text-on-accent)}
-.btn-primary:hover{background:var(--accent-hover)}
-.btn-primary:active{background:var(--accent-press)}
-.btn-secondary{background:var(--surface-2);color:var(--text-1);border-color:var(--border-strong)}
-.btn-secondary:hover{background:#1D1E23}
-.btn-ghost{background:transparent;color:var(--text-2)}
-.btn-ghost:hover{background:var(--surface-hover);color:var(--text-1)}
-
-section{scroll-margin-top:72px}
-.sec{padding-top:96px}
-.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:24px}
-.sec-head .label{font-family:var(--mono);font-size:12px;line-height:16px;color:var(--text-3);letter-spacing:.02em;margin-bottom:8px;display:block}
-.sec-head h2{font-size:24px;line-height:32px;letter-spacing:-.02em;font-weight:600}
-.sec-head p{color:var(--text-2);font-size:14px;max-width:380px;text-align:right}
-.panel{border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface-1)}
-
-.play{display:grid;grid-template-columns:320px minmax(0,1fr);overflow:hidden}
-.play-form{padding:20px;border-right:1px solid var(--border-subtle);display:flex;flex-direction:column;gap:16px}
-.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-.tab{height:32px;border-radius:var(--r-md);border:1px solid var(--border);background:var(--surface-2);color:var(--text-2);font:500 12px var(--mono);cursor:pointer;transition:color var(--dur-fast),border-color var(--dur-fast),background var(--dur-fast)}
-.tab:hover{color:var(--text-1)}
-.tab[aria-pressed="true"]{color:var(--accent-text);background:var(--accent-subtle);border-color:rgba(115,119,240,.4)}
-.field label{display:block;font-size:12px;line-height:16px;color:var(--text-3);margin-bottom:6px}
-.field input{width:100%;height:36px;border-radius:var(--r-md);border:1px solid var(--border-strong);background:var(--bg);color:var(--text-1);font:400 14px var(--mono);padding:0 12px}
-.field input:focus-visible{outline:none;box-shadow:var(--focus-ring)}
-.field .hint{margin-top:6px;font-size:12px;line-height:16px;color:var(--text-3)}
-.route{font:400 12px var(--mono);color:var(--text-3);word-break:break-all}
-.play-out{display:flex;flex-direction:column;min-width:0}
-.out-bar{min-height:40px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:8px 16px;border-bottom:1px solid var(--border-subtle);font:400 12px var(--mono);color:var(--text-3)}
-.status{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:var(--r-sm);font:500 12px var(--mono);background:var(--surface-2);border:1px solid var(--border);color:var(--text-2)}
-.status.ok{background:var(--success-subtle);border-color:rgba(76,183,130,.24);color:var(--success)}
-.status.warn{background:var(--warning-subtle);border-color:rgba(217,165,74,.24);color:var(--warning)}
-.status.err{background:var(--danger-subtle);border-color:rgba(224,100,106,.24);color:var(--danger)}
-.out{margin:0;padding:16px;height:360px;overflow:auto;font:400 12.5px/1.7 var(--mono);color:var(--text-1);white-space:pre-wrap;word-break:break-word}
-.out .muted{color:var(--text-3)}
-
-.routes{width:100%;border-collapse:collapse;font-size:13px}
-.routes th{text-align:left;font:500 12px var(--mono);color:var(--text-3);padding:12px 16px;border-bottom:1px solid var(--border)}
-.routes td{padding:12px 16px;border-bottom:1px solid var(--border-subtle);color:var(--text-2);vertical-align:top}
-.routes tr:last-child td{border-bottom:0}
-.routes td:first-child{font:500 12px var(--mono);color:var(--accent-text);white-space:nowrap}
-.routes td:nth-child(2){font:400 12.5px var(--mono);color:var(--text-1);white-space:nowrap}
-.table-scroll{overflow-x:auto}
-
-.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.card{border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface-1);padding:20px;display:flex;flex-direction:column;gap:10px}
-.card .n{font:500 12px var(--mono);color:var(--accent-text)}
-.card h3{font-size:15px;line-height:22px;font-weight:600;letter-spacing:-.01em}
-.card p{color:var(--text-2);font-size:13px;line-height:21px}
-.card .src{margin-top:auto;padding-top:8px;border-top:1px solid var(--border-subtle);font:400 12px var(--mono);color:var(--text-3)}
-.card .src a{color:var(--text-2)}
-.card .src a:hover{color:var(--text-1);text-decoration:underline}
-.fact b{display:block;font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.fact span{display:block;margin-top:4px;color:var(--text-2);font-size:13px;line-height:20px}
-
-.snip{position:relative;border:1px solid var(--border);border-radius:var(--r-md);background:var(--bg);overflow:hidden}
-.snip pre{margin:0;padding:14px 92px 14px 16px;overflow-x:auto;font:400 13px/1.7 var(--mono);color:var(--text-1);tab-size:2}
-.snip .copy{position:absolute;top:8px;right:8px;height:28px;padding:0 10px;font:500 12px var(--font);color:var(--text-2);background:var(--surface-2);border:1px solid var(--border);border-radius:6px;cursor:pointer;transition:color var(--dur-fast),border-color var(--dur-fast)}
-.snip .copy:hover{color:var(--text-1);border-color:var(--border-strong)}
-.snip .copy:focus-visible{outline:none;box-shadow:var(--focus-ring)}
-.steps{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
-.step{display:grid;grid-template-columns:40px minmax(0,1fr);gap:16px;padding:20px}
-.step .num{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;font:500 13px var(--mono);color:var(--accent-text);background:var(--accent-subtle);border:1px solid rgba(115,119,240,.25)}
-.step h3{font-size:16px;line-height:24px;font-weight:600;letter-spacing:-.01em}
-.step p{margin-top:6px;margin-bottom:14px;color:var(--text-2);max-width:680px}
-
-.state{overflow:hidden}
-.state li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;min-height:52px;padding:12px 20px;border-bottom:1px solid var(--border-subtle)}
-.state li:last-child{border-bottom:0}
-.badge{display:inline-flex;align-items:center;gap:6px;height:20px;padding:0 8px;border-radius:var(--r-sm);font:500 12px var(--mono);line-height:1;background:var(--surface-2);border:1px solid var(--border);color:var(--text-2);white-space:nowrap;justify-self:start}
-.badge.ok{background:var(--success-subtle);border-color:rgba(76,183,130,.24);color:var(--success)}
-.state .txt{color:var(--text-1)}
-.state .txt span{color:var(--text-2)}
-
-.gh{overflow:hidden}
-.gh-stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-bottom:1px solid var(--border-subtle)}
-.gh-stat{padding:20px;border-right:1px solid var(--border-subtle)}
-.gh-stat:last-child{border-right:0}
-.gh-stat b{display:block;font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.gh-stat span{display:flex;align-items:center;gap:6px;margin-top:2px;font-size:12px;line-height:16px;color:var(--text-3)}
-.gh-stat span svg,.gh-stat span [data-lucide]{width:14px;height:14px}
-.gh-ci{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:12px 20px;border-bottom:1px solid var(--border-subtle);font:400 12px var(--mono);color:var(--text-3)}
-.gh-ci a{color:var(--text-2)}
-.gh-ci a:hover{color:var(--text-1);text-decoration:underline}
-.gh-cols{display:grid;grid-template-columns:minmax(0,1fr) 340px}
-.gh-col{padding:20px;min-width:0}
-.gh-col+.gh-col{border-left:1px solid var(--border-subtle)}
-.gh-col h3{font:500 12px var(--mono);color:var(--text-3);letter-spacing:.02em;margin-bottom:12px}
-.gh-commits li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--border-subtle)}
-.gh-commits li:first-child{border-top:0;padding-top:0}
-.gh-commits .sha{font:500 12px var(--mono);color:var(--accent-text);padding-top:1px}
-.gh-commits .sha:hover{text-decoration:underline}
-.gh-commits .msg{display:block;color:var(--text-1);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.gh-commits .who{display:block;font-size:12px;line-height:18px;color:var(--text-3)}
-.gh-people{display:flex;flex-wrap:wrap;gap:8px}
-.gh-person{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 10px 0 4px;border:1px solid var(--border);border-radius:999px;background:var(--surface-2);font-size:13px;color:var(--text-1);transition:border-color var(--dur-fast)}
-.gh-person:hover{border-color:var(--border-strong)}
-.gh-av{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--accent-subtle);color:var(--accent-text);font:600 11px var(--font);text-transform:uppercase}
-.gh-person small{font:400 12px var(--mono);color:var(--text-3)}
-.gh-cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.gh-foot{padding:12px 20px;border-top:1px solid var(--border-subtle);font:400 12px var(--mono);color:var(--text-3)}
-.gh-foot .warn{color:var(--warning)}
-.sk{display:inline-block;height:12px;width:48px;border-radius:var(--r-xs);background:var(--surface-2)}
-.gh-stat .sk{height:24px;width:40px;margin:4px 0}
-
-.faq{overflow:hidden}
-.faq-i+.faq-i{border-top:1px solid var(--border-subtle)}
-.faq-i summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px;font-size:15px;font-weight:500;letter-spacing:-.01em;transition:background var(--dur-fast)}
-.faq-i summary::-webkit-details-marker{display:none}
-.faq-i summary:hover{background:var(--surface-hover)}
-.faq-i summary:focus-visible{outline:none;box-shadow:inset var(--focus-ring)}
-.faq-ic{position:relative;width:12px;height:12px;flex:none}
-.faq-ic::before,.faq-ic::after{content:"";position:absolute;left:0;top:5px;width:12px;height:1.5px;border-radius:1px;background:var(--text-3);transition:transform var(--dur-base) var(--ease-out)}
-.faq-ic::after{transform:rotate(90deg)}
-.faq-i[open] .faq-ic::after{transform:rotate(0)}
-.faq-i p{padding:0 20px 18px;color:var(--text-2);max-width:720px}
-
-.footer{margin-top:96px;border-top:1px solid var(--border);background:var(--surface-1)}
-.footer .wrap{padding-top:24px;padding-bottom:24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;font-size:13px;color:var(--text-3)}
-.footer .left{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.footer .links{display:flex;gap:4px;flex-wrap:wrap}
-.footer .links a{padding:6px 10px;border-radius:var(--r-md);color:var(--text-2);transition:color var(--dur-fast),background var(--dur-fast)}
-.footer .links a:hover{color:var(--text-1);background:var(--surface-hover)}
-.footer .meta{width:100%;font-family:var(--mono);font-size:12px;border-top:1px solid var(--border-subtle);padding-top:16px}
-
-@media (max-width:1023px){
-  .gh-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .gh-stat:nth-child(3){border-right:0}
-  .gh-stat:nth-child(-n+3){border-bottom:1px solid var(--border-subtle)}
-  .gh-cols{grid-template-columns:minmax(0,1fr)}
-  .gh-col+.gh-col{border-left:0;border-top:1px solid var(--border-subtle)}
-  .hero{grid-template-columns:minmax(0,1fr)}
-  .play{grid-template-columns:minmax(0,1fr)}
-  .play-form{border-right:0;border-bottom:1px solid var(--border-subtle)}
-  .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .grid3{grid-template-columns:minmax(0,1fr)}
+.sec-dark, [data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #F5F5F7; --ink-2: #A1A1A6; --ink-3: #86868B; --line: rgba(255,255,255,0.12);
+  --surface: #1D1D1F; --surface-2: #2C2C2E; --blue: #2997FF;
+  --glass-fill: rgb(44 44 48 / 0.5); --glass-fill-hover: rgb(70 70 76 / 0.55); --glass-fill-press: rgb(90 90 96 / 0.6);
+  --glass-edge: rgb(255 255 255 / 0.09); --glass-rim: rgb(255 255 255 / 0.28);
+  --glass-glow: rgb(255 255 255 / 0.2); --glass-shadow: 0 8px 28px rgb(0 0 0 / 0.38);
+  --glass-menu-fill: rgb(40 40 44 / 0.92);
+  color: var(--ink);
 }
-@media (max-width:639px){
-  :root{--gutter:16px}
-  .nav-links a:not(.icon-btn){display:none}
-  .crumb{display:none}
-  .hero{padding:56px 0 24px}
-  .hero h1{font-size:36px;line-height:40px;letter-spacing:-.03em}
-  .lead{font-size:16px;line-height:26px}
-  .sec{padding-top:64px}
-  .sec-head{flex-direction:column;align-items:flex-start}
-  .sec-head p{text-align:left}
-  .grid4{grid-template-columns:minmax(0,1fr)}
-  .step{grid-template-columns:minmax(0,1fr)}
-  .snip pre{padding-right:16px;padding-top:44px}
-  .state li{grid-template-columns:minmax(0,1fr);gap:6px}
-  .gh-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .gh-stat{border-right:1px solid var(--border-subtle)!important;border-bottom:1px solid var(--border-subtle)}
-  .gh-stat:nth-child(2n){border-right:0!important}
-  .gh-stat:nth-last-child(-n+2){border-bottom:0}
-  .gh-commits li{grid-template-columns:56px minmax(0,1fr)}
-  .out{height:300px}
-  .footer{margin-top:64px}
+.sec-dark { background: var(--band); }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 400 17px/1.47 var(--font); letter-spacing: -0.022em;
+  -webkit-font-smoothing: antialiased; overflow-x: hidden;
 }
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *:not(.ponto-ov,.ponto-svg,.ponto-svg *,.ponto-say,.ponto-bal,.ponto-bal *,.ponto-pulse,.ponto-hit,.ponto-inline,.ponto-inline *),*:not(.ponto-ov,.ponto-svg,.ponto-svg *,.ponto-say,.ponto-bal,.ponto-bal *,.ponto-pulse,.ponto-hit,.ponto-inline,.ponto-inline *)::before,*:not(.ponto-ov,.ponto-svg,.ponto-svg *,.ponto-say,.ponto-bal,.ponto-bal *,.ponto-pulse,.ponto-hit,.ponto-inline,.ponto-inline *)::after{transition-duration:0ms!important;animation:none!important}
+a { color: var(--blue); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code, pre, kbd, .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+:focus-visible { outline: 2px solid rgb(0 102 204 / 0.55); outline-offset: 3px; }
+.skip { position: absolute; left: -999px; top: 8px; z-index: 100; }
+.skip:focus { left: 12px; }
+
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
+.t-hero { font-size: clamp(48px, 7vw, 80px); line-height: 1.05; letter-spacing: -0.015em; font-weight: 700; margin: 0; }
+.t-h1 { font-size: clamp(40px, 5vw, 56px); line-height: 1.07; letter-spacing: -0.005em; font-weight: 600; margin: 0; }
+.t-h2 { font-size: clamp(32px, 4vw, 40px); line-height: 1.1; font-weight: 600; margin: 0; }
+.t-h3 { font-size: clamp(21px, 2.4vw, 24px); line-height: 1.17; letter-spacing: 0.009em; font-weight: 600; margin: 0; }
+.t-lead { font-size: clamp(19px, 2vw, 21px); line-height: 1.38; letter-spacing: 0.011em; color: var(--ink-2); }
+.t-caption { font-size: 12px; color: var(--ink-2); }
+
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 22px; }
+.wrap-wide { max-width: 1200px; margin: 0 auto; padding: 0 22px; }
+.section { padding: 120px 0; }
+.section.alt { background: var(--surface); }
+.hero { text-align: center; padding: 140px 22px 80px; }
+.hero .t-lead { max-width: 680px; margin: 20px auto 0; }
+.actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 32px; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 834px) { .grid { grid-template-columns: 1fr; gap: 12px; } }
+@media (max-width: 734px) { .wrap, .wrap-wide { padding: 0 16px; } .section { padding: 80px 0; } .hero { padding: 112px 0 56px; } }
+
+.glass {
+  position: relative; isolation: isolate;
+  background-color: var(--glass-fill);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate)) brightness(var(--glass-brightness));
+  box-shadow: var(--glass-shadow), inset 0 0 0 0.5px var(--glass-edge);
+  transition: background-color 220ms ease, box-shadow 260ms ease;
 }
+.glass::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 2;
+  background: linear-gradient(135deg, var(--glass-rim), transparent 30%, transparent 70%, var(--glass-rim)) border-box;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude; padding: 1px; opacity: 0.9;
+}
+.glass::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 0;
+  background: radial-gradient(circle 70px at var(--lg-x, 50%) var(--lg-y, 50%), var(--glass-glow), transparent 70%);
+  opacity: 0; transition: opacity 300ms ease;
+}
+.glass[data-hover]::after { opacity: 1; }
+.glass:active::after, .glass[data-pressed]::after { opacity: 1; transition-duration: 80ms; }
+.glass > * { position: relative; z-index: 1; }
+.glass--host { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.glass--host > .glass-bg {
+  position: absolute; inset: 0; border-radius: inherit; z-index: 0; pointer-events: none;
+  background: var(--glass-menu-fill);
+  -webkit-backdrop-filter: blur(var(--glass-blur-panel)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur-panel)) saturate(var(--glass-saturate));
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass { background-color: rgb(255 255 255 / 0.96); backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 44px; padding: 0 18px; border-radius: var(--r-pill); border: 0; cursor: pointer;
+  font: 500 15px/1 var(--font); letter-spacing: -0.016em; color: var(--ink); text-decoration: none;
+  white-space: nowrap; -webkit-tap-highlight-color: transparent; user-select: none;
+}
+.btn:hover { text-decoration: none; }
+.btn.glass:hover { background-color: var(--glass-fill-hover); }
+.btn:active { scale: 0.97; }
+.btn svg { width: 20px; height: 20px; flex: none; }
+.btn-sm { height: 36px; padding: 0 15px; font-size: 14px; }
+.btn-lg { height: 52px; padding: 0 22px; font-size: 17px; font-weight: 600; }
+.btn-filled { --glass-fill: var(--blue); --glass-fill-hover: var(--blue-hover); --glass-glow: rgb(255 255 255 / 0.3); color: #fff; }
+.btn-tinted { color: var(--blue); }
+.btn-tinted-filled { --glass-fill: color-mix(in srgb, var(--blue) 18%, rgb(255 255 255 / 0.7)); color: var(--blue); }
+.btn-destructive { color: var(--red); }
+.btn-icon { width: 44px; padding: 0; }
+.btn-icon.btn-sm { width: 36px; }
+.btn[disabled], .btn[aria-disabled="true"] { color: var(--ink-3); cursor: default; }
+.btn-filled:hover { box-shadow: var(--glass-shadow), 0 6px 22px rgb(0 102 204 / 0.35); }
+
+.nav-wrap { position: fixed; top: 12px; left: 0; right: 0; z-index: 20; display: flex; justify-content: center; padding: 0 12px; pointer-events: none; }
+.nav {
+  pointer-events: auto; width: 100%; max-width: 980px; height: 52px; border-radius: var(--r-pill);
+  display: flex; align-items: center; gap: 4px; padding: 0 6px 0 18px;
+  box-shadow: 0 10px 34px rgb(0 0 0 / 0.10), inset 0 0 0 0.5px var(--glass-edge);
+}
+.nav .brand { font-weight: 600; font-size: 15px; color: var(--ink); margin-right: auto; text-decoration: none; }
+.nav .brand b { color: var(--accent); }
+.nav .brand { display: inline-flex; align-items: center; gap: 9px; white-space: nowrap; }
+.nav:has(.brand .mark) { padding-left: 8px; }
+.nav .brand .mark { position: relative; flex: none; width: 28px; height: 28px; border-radius: 9px; background: var(--ink); color: #F5F5F7; display: grid; place-items: center; font-size: 16px; font-weight: 600; line-height: 1; padding-bottom: 2px; }
+.nav .brand .mark::after { content: ""; position: absolute; right: -3px; bottom: -3px; width: 8px; height: 8px; border-radius: 50%; background: #7377F0; box-shadow: 0 0 0 2px var(--bg); transition: opacity .3s; }
+.nav .brand .dim { color: var(--ink-3); font-weight: 500; }
+.nav-dark .nav .brand .mark, .sec-dark .nav .brand .mark { background: #F5F5F7; color: #1D1D1F; }
+.nav-dark .nav .brand .mark::after, .sec-dark .nav .brand .mark::after { box-shadow: 0 0 0 2px #1C1C1E; }
+.nav-dark .nav .brand .dim, .sec-dark .nav .brand .dim { color: #A1A1A6; }
+.nav a.nav-link { font-size: 13px; color: var(--ink); opacity: 0.8; padding: 8px 12px; border-radius: var(--r-pill); text-decoration: none; transition: opacity .16s, background-color .16s; }
+.nav a.nav-link:hover, .nav a.nav-link[aria-current] { opacity: 1; background: rgb(0 0 0 / 0.07); }
+.nav-dark .nav a.nav-link:hover, .sec-dark .nav a.nav-link:hover { background: rgb(255 255 255 / 0.12); }
+@media (max-width: 734px) { .nav .nav-link { display: none; } }
+
+.menu {
+  position: absolute; min-width: 220px; padding: 6px; border-radius: var(--r-menu); z-index: 40;
+  transform-origin: var(--origem, top right); scale: 0.6; opacity: 0; pointer-events: none;
+  transition: scale 320ms var(--spring), opacity 200ms ease;
+}
+.menu[data-open] { scale: 1; opacity: 1; pointer-events: auto; }
+.menu a, .menu button {
+  display: flex; align-items: center; gap: 10px; width: 100%; height: 44px; padding: 0 12px; border: 0;
+  border-radius: 14px; background: transparent; color: var(--ink); font: 500 15px var(--font); text-decoration: none; cursor: pointer;
+}
+.menu a:hover, .menu button:hover, .menu a:focus-visible { background: rgb(0 0 0 / 0.06); text-decoration: none; }
+.menu hr { border: 0; border-top: 0.5px solid var(--line); margin: 4px 8px; }
+
+.list { border-radius: var(--r-card); overflow: hidden; padding: 0; margin: 0; list-style: none; }
+.list > li > a, .list > li > .row, .list > .row {
+  display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 14px 20px;
+  color: var(--ink); text-decoration: none; position: relative; transition: background-color .16s;
+}
+.list > li + li > *::before, .list > .row + .row::before { content: ""; position: absolute; top: 0; left: 20px; right: 0; border-top: 0.5px solid var(--line); }
+.list a:hover { background: rgb(0 0 0 / 0.04); text-decoration: none; }
+.list a:active { background: var(--glass-fill-press); }
+.list .chev { margin-left: auto; color: var(--ink-3); }
+
+.seg { display: inline-flex; gap: 2px; padding: 3px; border-radius: var(--r-pill); position: relative; }
+.seg button, .seg a {
+  position: relative; z-index: 1; height: 34px; padding: 0 14px; border: 0; border-radius: var(--r-pill);
+  background: transparent; color: var(--ink-2); font: 500 14px var(--font); cursor: pointer; text-decoration: none;
+  display: inline-flex; align-items: center;
+}
+.seg [aria-selected="true"], .seg [aria-current] {
+  color: var(--ink); font-weight: 600; background: rgb(255 255 255 / 0.85);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.08), inset 0 0 0 0.5px rgb(45 48 53 / 0.18);
+}
+
+.field {
+  height: 44px; border-radius: var(--r-pill); padding: 0 18px; border: 0; width: 100%;
+  font: 400 17px var(--font); color: var(--ink); caret-color: var(--blue); outline: none;
+}
+.field::placeholder { color: var(--ink-3); }
+textarea.field { height: auto; min-height: 120px; border-radius: var(--r-inner); padding: 14px 18px; resize: vertical; }
+.field:focus { box-shadow: var(--glass-shadow), 0 0 0 4px rgb(0 102 204 / 0.3); }
+
+.card {
+  position: relative; background: var(--surface); border-radius: var(--r-card); padding: 40px; overflow: hidden;
+  transition: box-shadow .3s ease, translate .3s ease;
+  transform: perspective(1000px) rotateX(var(--ry, 0deg)) rotateY(var(--rx, 0deg));
+}
+.card::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(420px circle at var(--x, 50%) var(--y, 50%), rgb(0 102 204 / 0.06), transparent 60%);
+}
+.card[data-hover] { box-shadow: 0 12px 40px rgba(0,0,0,0.08); }
+.card[data-hover]::after { opacity: 1; }
+.stage { background: var(--surface-2); border-radius: var(--r-inner); padding: 24px; margin-top: 28px; }
+.sec-dark .card { background: #2C2C2E; }
+@media (max-width: 734px) { .card { padding: 24px; } }
+
+.chip { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: var(--r-pill); font-size: 12px; font-weight: 600; color: var(--ink); }
+.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); flex: none; }
+.dot.warn { background: var(--orange); } .dot.err { background: var(--red); }
+
+pre.code {
+  background: #1D1D1F; color: #F5F5F7; border-radius: var(--r-inner); padding: 20px 22px; overflow: auto;
+  font-size: 13.5px; line-height: 1.6; letter-spacing: 0; margin: 0;
+}
+:not(pre) > code { background: rgb(0 0 0 / 0.05); padding: 2px 6px; border-radius: var(--r-sm); font-size: 0.88em; letter-spacing: 0; }
+
+.footer { padding: 40px 0 56px; border-top: 1px solid var(--line); font-size: 12px; color: var(--ink-2); }
+.footer a { color: var(--ink-2); }
+.footer nav { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-bottom: 14px; }
+.footer nav a { white-space: nowrap; }
+
+html.js .reveal { opacity: 0; translate: 0 24px; transition: opacity .6s var(--ease), translate .6s var(--ease); }
+html.js .reveal.in { opacity: 1; translate: 0 0; }
+
+html body .ponto-bal {
+  background: rgb(255 255 255 / 0.9);
+  -webkit-backdrop-filter: blur(28px) saturate(1.9);
+  backdrop-filter: blur(28px) saturate(1.9) brightness(1.04);
+  border: 0;
+  border-radius: 22px;
+  padding: 16px 16px 14px;
+  box-shadow: 0 18px 50px rgb(0 0 0 / 0.14), 0 2px 6px rgb(0 0 0 / 0.06), inset 0 0 0 0.5px rgb(0 0 0 / 0.08), inset 0 1px 0 rgb(255 255 255 / 0.9);
+  font: 400 15px/1.47 var(--font);
+  letter-spacing: -0.016em;
+  color: var(--ink);
+}
+html body .ponto-bal::after {
+  background: rgb(255 255 255 / 0.86);
+  border: 0;
+  border-radius: 0 0 3px 0;
+  box-shadow: 0.5px 0.5px 0 rgb(0 0 0 / 0.08);
+}
+html body .ponto-bal .pt {
+  font: 600 12px/1 var(--font); letter-spacing: 0; text-transform: none; color: #7377F0;
+}
+html body .ponto-bal .pa { gap: 8px; margin-top: 14px; }
+html body .ponto-bal .pa a,
+html body .ponto-bal .pa button {
+  font: 500 14px/1 var(--font); letter-spacing: -0.01em;
+  color: var(--ink);
+  background: rgb(255 255 255 / 0.66);
+  -webkit-backdrop-filter: blur(6px) saturate(1.9);
+  backdrop-filter: blur(6px) saturate(1.9);
+  border: 0; border-radius: 999px; padding: 10px 14px;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.07), inset 0 0 0 0.5px rgb(0 0 0 / 0.08), inset 0 1px 0 rgb(255 255 255 / 0.95);
+  transition: background-color .2s, scale .26s var(--spring);
+}
+html body .ponto-bal .pa a:hover,
+html body .ponto-bal .pa button:hover { background: rgb(255 255 255 / 0.92); }
+html body .ponto-bal .pa a:active,
+html body .ponto-bal .pa button:active { scale: 1.05; }
+html body .ponto-bal .pa .pri,
+html body .ponto-bal .pa .pri:hover { background: var(--blue); color: #fff; box-shadow: 0 6px 16px rgb(0 102 204 / 0.28), inset 0 1px 0 rgb(255 255 255 / 0.3); }
+html body .ponto-bal .pa.col a,
+html body .ponto-bal .pa.col button { border-radius: 14px; padding: 12px 14px; }
+html body .ponto-bal .px { border-radius: 999px; color: var(--ink-3); }
+html body .ponto-bal .px:hover { background: rgb(0 0 0 / 0.06); color: var(--ink); }
+html body .ponto-bal.mini { padding: 10px 14px; font-size: 14px; color: var(--ink-2); border-radius: 999px; }
+html body .ponto-bal.mini.tip { border-radius: 22px; }
+html body .ponto-bal.mini b { color: var(--ink); font-weight: 600; }
+html body .ponto-say { font: 600 19px/1.4 var(--font); letter-spacing: -0.02em; color: var(--ink); }
+html body .ponto-say small { font: 400 13px/1.7 var(--font); letter-spacing: 0; color: var(--ink-2); }
+html body .ponto-hit:focus-visible { box-shadow: 0 0 0 4px rgb(0 102 204 / 0.35); }
+
+html body .ponto-bal .pask {
+  height: 44px; border: 0; border-radius: 999px; padding: 0 6px 0 16px;
+  background: rgb(255 255 255 / 0.7);
+  box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.1), inset 0 1px 2px rgb(0 0 0 / 0.04);
+}
+html body .ponto-bal .pask:focus-within { box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.1), 0 0 0 4px rgb(0 102 204 / 0.25); }
+html body .ponto-bal .pin { font: 400 15px/1 var(--font); letter-spacing: -0.016em; color: var(--ink); }
+html body .ponto-bal .pin::placeholder { color: var(--ink-3); }
+html body .ponto-bal .pgo { width: 32px; height: 32px; background: var(--blue); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3); transition: scale .26s var(--spring); }
+html body .ponto-bal .pgo:hover { background: #0077ED; scale: 1.08; }
+html body .ponto-bal .psg button {
+  font: 500 14px/1.35 var(--font); letter-spacing: -0.01em; color: var(--ink);
+  background: rgb(255 255 255 / 0.66); border: 0; border-radius: 14px; padding: 10px 12px;
+  box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.08);
+}
+html body .ponto-bal .psg button:hover { background: rgb(0 102 204 / 0.08); }
+html body .ponto-spot { outline-color: rgb(0 102 204 / 0.6); border-radius: 30px; }
+
+.section.alt .card { background: var(--bg); }
+.sec-dark pre.code, .sec-dark .stage { background: #2C2C2E; }
+.sec-dark .seg [aria-selected="true"], .sec-dark .seg [aria-current] {
+  background: rgb(255 255 255 / 0.16); color: #F5F5F7;
+  box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.22);
+}
+.sec-dark .list a:hover { background: rgb(255 255 255 / 0.06); }
+.sec-dark :not(pre) > code { background: rgb(255 255 255 / 0.1); }
+
+.ft-col h4 { margin: 0 0 12px; font-size: 12px; font-weight: 600; color: var(--ink); letter-spacing: -0.01em; }
+.ft-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+.ft-col a { font-size: 13px; color: var(--ink-2); text-decoration: none; transition: color .16s; }
+.ft-col a:hover { color: var(--ink); text-decoration: underline; }
+.ft-col .tag { margin-left: 6px; font-size: 10px; font-weight: 600; color: var(--orange); }
+.ft-legal { font-size: 12px; color: var(--ink-2); }
+.ft-legal a { color: var(--ink-2); }
+.marca-dot { color: var(--accent); }
+
+.fc-palco { position: relative; isolation: isolate; padding: 96px 22px 28px; overflow: hidden; background: transparent; }
+.fc-palco::before { content: ""; position: absolute; z-index: -1; left: 50%; bottom: -120px; width: min(1100px, 92%); height: 420px; translate: -50% 0; pointer-events: none;
+  background: radial-gradient(50% 50% at 30% 55%, rgb(115 119 240 / 0.16), transparent 100%), radial-gradient(50% 50% at 72% 60%, rgb(0 102 204 / 0.12), transparent 100%);
+  filter: blur(48px); }
+.fc-card { max-width: 1160px; margin: 0 auto; border-radius: 36px; padding: 44px 48px 28px;
+  --glass-fill: rgb(255 255 255 / 0.55); --glass-blur: 30px; }
+.fc-ponto { position: absolute; top: -50px; left: 56px; width: 76px; height: 76px; z-index: 3; pointer-events: none; }
+.fc-ponto::after { content: ""; position: absolute; left: 50%; bottom: 2px; width: 70px; height: 12px; translate: -50% 0; border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(29 29 31 / 0.22), transparent); opacity: 0.35; scale: 0.6 1; transition: opacity .5s, scale .5s var(--spring); }
+.fc-ponto.ponto-chegou::after { opacity: 1; scale: 1 1; }
+.fc-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding-bottom: 32px; border-bottom: 0.5px solid var(--line); }
+.fc-head h3 { margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.01em; }
+.fc-head p { margin: 6px 0 0; color: var(--ink-2); font-size: 15px; }
+.fc-status { display: flex; flex-wrap: wrap; gap: 8px; }
+.fc-status .chip { white-space: nowrap; }
+.fc-grid { display: grid; grid-template-columns: repeat(4, 1fr) 1.2fr; gap: 24px; padding: 32px 0; }
+.fc-perg { border-radius: 22px; padding: 18px; --glass-fill: rgb(255 255 255 / 0.7); }
+.fc-perg h4 { margin: 0 0 4px; font-size: 13px; font-weight: 600; }
+.fc-perg p { margin: 0 0 12px; font-size: 13px; color: var(--ink-2); line-height: 1.45; }
+.fc-perg .field { height: 40px; font-size: 14px; }
+.fc-base { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 20px; border-top: 0.5px solid var(--line); }
+
+@media (max-width: 900px) {
+  .fc-grid { grid-template-columns: repeat(2, 1fr); }
+  .fc-card { padding: 36px 22px 22px; border-radius: 28px; }
+  .fc-perg { grid-column: 1 / -1; }
+}
+@media (max-width: 480px) { .fc-ponto { left: 24px; } .fc-palco { padding: 80px 12px 20px; } }
+
+svg.ic { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+html { scroll-padding-top: 84px; }
+.hero { padding-bottom: 72px; }
+.hero.wrap { padding-left: 22px; padding-right: 22px; }
+@media (max-width: 734px) { .hero.wrap { padding-left: 16px; padding-right: 16px; } }
+.hero .t-hero { font-size: clamp(44px, 7vw, 76px); }
+.hero-code { max-width: 640px; margin: 48px auto 0; text-align: left; box-shadow: 0 18px 50px rgb(0 0 0 / 0.14); }
+.hero-code .cap { display: block; font: 600 12px/1 var(--font); letter-spacing: 0.04em; color: #86868B; margin-bottom: 12px; }
+.k { color: #7FB8FF; } .s { color: #9BE3A0; } .c { color: #86868B; }
+.sec-head { max-width: 680px; margin: 0 auto 48px; text-align: center; }
+.sec-head p { color: var(--ink-2); margin: 14px 0 0; }
+.sec-head .eyebrow { display: block; margin-bottom: 10px; }
+.panel { background: var(--surface); border-radius: var(--r-card); padding: 32px; }
+.section.alt .panel { background: var(--bg); }
+@media (max-width: 734px) { .panel { padding: 20px; border-radius: 22px; } .sec-head { margin-bottom: 32px; } }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 960px) { .grid3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .grid3 { grid-template-columns: 1fr; gap: 12px; } }
+
+.play { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px; align-items: start; }
+@media (max-width: 860px) { .play { grid-template-columns: 1fr; } }
+.play .seg { flex-wrap: wrap; border-radius: 22px; }
+.play-form .fld { margin-top: 22px; }
+.play-form label { display: block; font-weight: 600; font-size: 15px; margin-bottom: 8px; }
+.hint { color: var(--ink-2); font-size: 13px; margin: 8px 4px 0; }
+.route { font: 500 13px/1.5 var(--mono); color: var(--ink-2); background: rgb(0 0 0 / 0.05); border-radius: 12px; padding: 10px 14px; margin: 18px 0; overflow-wrap: anywhere; letter-spacing: 0; }
+.out-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; min-height: 28px; font-size: 13px; color: var(--ink-2); }
+.status { display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: var(--r-pill); font: 600 12px/1 var(--mono); background: rgb(0 0 0 / 0.06); color: var(--ink); letter-spacing: 0; }
+.status.ok { background: rgb(36 138 61 / 0.14); color: var(--green); }
+.status.warn { background: rgb(201 52 0 / 0.12); color: var(--orange); }
+.status.err { background: rgb(215 0 21 / 0.1); color: var(--red); }
+pre.out { min-height: 240px; max-height: 440px; white-space: pre-wrap; overflow-wrap: anywhere; }
+pre.out .muted { color: #86868B; }
+.table-scroll { overflow-x: auto; margin-top: 20px; padding: 12px 8px; }
+table.routes { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 620px; }
+.routes th { text-align: left; font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); padding: 12px 16px; }
+.routes td { padding: 14px 16px; border-top: 0.5px solid var(--line); vertical-align: top; }
+.routes td:first-child { font: 600 12px/1.6 var(--mono); color: var(--green); }
+.routes td:nth-child(2) { font: 500 13px/1.6 var(--mono); letter-spacing: 0; white-space: nowrap; }
+
+.sdk-tabs { display: flex; justify-content: center; margin-bottom: 28px; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
+.step { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 20px; }
+@media (max-width: 640px) { .step { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
+.step > div { min-width: 0; }
+.num { width: 36px; height: 36px; border-radius: 50%; background: var(--blue-wash); color: var(--blue); display: grid; place-items: center; font-weight: 700; font-size: 15px; }
+.step h3 { margin: 4px 0 8px; font-size: 21px; font-weight: 600; letter-spacing: 0.009em; }
+.step p { margin: 0 0 18px; color: var(--ink-2); }
+.snip { position: relative; }
+.snip pre.code { padding-right: 96px; }
+.snip .copy { position: absolute; top: 10px; right: 10px; color: var(--ink); }
+.nota { margin: 20px 0 0; padding: 16px 20px; border-radius: var(--r-inner); background: var(--blue-wash); color: var(--ink); font-size: 15px; }
+[hidden] { display: none !important; }
+
+.card .n { display: block; font: 600 12px/1 var(--mono); color: var(--blue); margin-bottom: 14px; letter-spacing: 0; }
+.card h3 { margin: 0 0 10px; font-size: 21px; font-weight: 600; letter-spacing: 0.009em; }
+.card p { margin: 0; color: var(--ink-2); font-size: 15px; }
+.card p.src { margin-top: 16px; font-size: 13px; color: var(--ink-3); }
+.card p.src a { color: var(--blue); }
+.section .card { padding: 32px; }
+@media (max-width: 734px) { .section .card { padding: 24px; } }
+.sec-dark .sec-head p, .sec-dark .card p { color: var(--ink-2); }
+.fact b { display: block; font: 600 clamp(28px, 3.4vw, 36px)/1.1 var(--mono); letter-spacing: -0.02em; color: var(--ink); margin-bottom: 12px; }
+.fact span { color: var(--ink-2); font-size: 15px; display: block; }
+
+.gh-stats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 960px) { .gh-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .gh-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.gh-stat { background: var(--surface); border-radius: var(--r-inner); padding: 16px 18px; }
+.gh-stat b { display: block; font: 600 28px/1.1 var(--mono); letter-spacing: -0.02em; min-height: 31px; }
+.gh-stat span { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink-2); margin-top: 6px; }
+.gh-ci { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 20px 0; font-size: 14px; color: var(--ink-2); }
+.gh-cols { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px; }
+@media (max-width: 860px) { .gh-cols { grid-template-columns: 1fr; } }
+.gh-col h3 { margin: 0 0 12px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
+.gh-commits { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.gh-commits li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; padding: 10px 0; border-top: 0.5px solid var(--line); font-size: 14px; }
+.gh-commits .sha { font: 500 12px/1.7 var(--mono); letter-spacing: 0; }
+.gh-commits .msg { display: block; color: var(--ink); overflow-wrap: anywhere; }
+.gh-commits .who { display: block; font-size: 12px; color: var(--ink-3); }
+.gh-people { display: flex; flex-wrap: wrap; gap: 8px; }
+.gh-person { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px 0 4px; border-radius: var(--r-pill); background: var(--surface); color: var(--ink); font-size: 14px; }
+.gh-person:hover { text-decoration: none; }
+.gh-av { width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; display: grid; place-items: center; font-weight: 600; font-size: 13px; text-transform: uppercase; }
+.gh-person small { color: var(--ink-3); font: 500 12px var(--mono); }
+.gh-cta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.gh-foot { margin: 24px 0 0; font-size: 12px; color: var(--ink-3); }
+.gh-foot a { color: var(--ink-2); }
+.gh-foot .warn { color: var(--orange); }
+.sk { display: inline-block; width: 60%; height: 1em; border-radius: 6px; background: rgb(0 0 0 / 0.08); animation: sk 1.4s ease-in-out infinite; }
+@keyframes sk { 50% { opacity: 0.45; } }
+
+.state { list-style: none; margin: 0; padding: 8px 32px; }
+.state li { display: flex; align-items: baseline; gap: 16px; padding: 16px 0; border-top: 0.5px solid var(--line); }
+.state li:first-child { border-top: 0; }
+.badge { flex: none; min-width: 76px; text-align: center; font: 600 12px/1 var(--font); padding: 6px 10px; border-radius: var(--r-pill); background: rgb(0 0 0 / 0.06); color: var(--ink-2); }
+.badge.ok { background: rgb(36 138 61 / 0.14); color: var(--green); }
+.state .txt span { color: var(--ink-2); }
+@media (max-width: 734px) { .state { padding: 4px 16px; } .state li { gap: 12px; } }
+.faq { padding: 8px 32px; max-width: 760px; margin: 0 auto; }
+.faq details { border-top: 0.5px solid var(--line); }
+.faq details:first-child { border-top: 0; }
+.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; font-weight: 600; font-size: 17px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ""; width: 10px; height: 10px; flex: none; border-right: 2px solid var(--ink-3); border-bottom: 2px solid var(--ink-3); rotate: 45deg; transition: rotate .25s var(--spring); margin-right: 4px; }
+.faq details[open] summary::after { rotate: 225deg; }
+.faq details p { margin: 0 0 20px; color: var(--ink-2); }
+@media (max-width: 734px) { .faq { padding: 4px 16px; } }
+code { font-family: var(--mono); }
+.seg [aria-pressed="true"] { color: var(--ink); font-weight: 600; background: rgb(255 255 255 / 0.85); box-shadow: 0 2px 8px rgb(0 0 0 / 0.08), inset 0 0 0 0.5px rgb(45 48 53 / 0.18); }
+.seg [aria-pressed] { transition: background-color .2s; }
 </style>
 </head>
 <body>
-<script src="/ponto.js?v=3" data-companion></script>
-<a class="skip" href="#conteudo">Pular para o conteúdo</a>
-<div class="backdrop" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></symbol>
+  <symbol id="i-fork" viewBox="0 0 24 24"><circle cx="12" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><path d="M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9"/><path d="M12 12v3"/></symbol>
+  <symbol id="i-issue" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="i-pr" viewBox="0 0 24 24"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><line x1="6" x2="6" y1="9" y2="21"/></symbol>
+  <symbol id="i-commit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><line x1="3" x2="9" y1="12" y2="12"/><line x1="15" x2="21" y1="12" y2="12"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-package" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 8.7 5 8.7-5"/></symbol>
+</svg>
+<a class="skip btn glass" href="#conteudo">Pular para o conteúdo</a>
 
-<header class="nav">
-  <div class="wrap">
-    <a class="brand" href="/" aria-label="efer.online, início"><span class="mark" aria-hidden="true" data-ponto-origin>e</span><span>efer<span class="dim">.online</span></span><span class="crumb">/ brasil-dev-kit</span></a>
-    <nav class="nav-links" aria-label="Principal">
-      <a href="#api">API</a>
-      <a href="#sdk">SDK</a>
-      <a href="#fontes">Fontes</a>
-      <a href="#limites">Limites</a>
-      <a href="#github">GitHub</a>
-      <a href="#faq">Perguntas</a>
-      <a class="icon-btn" href="https://github.com/Efer-Eder/brasil-dev-kit" target="_blank" rel="noopener"><i data-lucide="github" aria-hidden="true"></i><span class="sr">Repositório no GitHub</span></a>
-    </nav>
-  </div>
-</header>
+<div class="nav-wrap">
+  <nav class="nav glass glass--host" aria-label="Principal" data-ponto="Barra do site. Volta pro início de efer.online ou pula pras seções desta página." data-ponto-title="Barra" data-ponto-hint="Toca em Perguntas pra falar comigo.">
+    <span class="glass-bg" aria-hidden="true"></span>
+    <a class="brand" href="/" aria-label="efer.online, página inicial"><span class="mark" aria-hidden="true" data-ponto-origin>e</span><span>efer<span class="dim">.online</span></span></a>
+    <a class="nav-link" href="#api">API</a>
+    <a class="nav-link" href="#sdk">SDK</a>
+    <a class="nav-link" href="#fontes">Fontes</a>
+    <a class="nav-link" href="#limites">Limites</a>
+    <a class="nav-link" href="#github">GitHub</a>
+    <button class="btn btn-sm glass" type="button" data-ponto-open="faq">Perguntas</button>
+    <a class="btn btn-sm btn-icon glass" href="https://github.com/Efer-Eder/brasil-dev-kit" target="_blank" rel="noopener" ><svg class="ic" aria-hidden="true" style="width:20px;height:20px"><use href="#i-github"/></svg><span class="sr">Repositório no GitHub</span></a>
+    <div style="position:relative">
+      <button class="btn btn-sm btn-icon glass" type="button" data-menu="menu-mais" aria-haspopup="menu" aria-expanded="false" aria-label="Mais"><svg class="ic" aria-hidden="true" style="width:20px;height:20px"><use href="#i-menu"/></svg></button>
+      <div class="menu glass glass--host" id="menu-mais" role="menu" style="right:0;top:46px">
+        <span class="glass-bg" aria-hidden="true"></span>
+        <a role="menuitem" href="#api">API</a>
+        <a role="menuitem" href="#sdk">SDK</a>
+        <a role="menuitem" href="#fontes">Fontes</a>
+        <a role="menuitem" href="#limites">Limites</a>
+        <a role="menuitem" href="#github">GitHub</a>
+        <a role="menuitem" href="#faq">Perguntas</a>
+        <hr>
+        <a role="menuitem" href="/">Todos os projetos</a>
+      </div>
+    </div>
+  </nav>
+</div>
 
 <main id="conteudo">
-  <div class="wrap">
-
-    <section class="hero" aria-labelledby="hero-t">
-      <div>
-        <span class="eyebrow"><span class="dot" aria-hidden="true"></span>open source · MIT · em desenvolvimento</span>
-        <h1 id="hero-t">Brasil Dev Kit.<span class="soft"> CEP, IBGE, bancos, DDD, feriados e CNPJ com tipos e erros previsíveis.</span></h1>
-        <p class="lead">Um SDK TypeScript e uma API HTTP pública para os dados brasileiros que todo sistema acaba precisando. Cada resposta diz de onde veio o dado, todo erro tem um código estável e nada depende de chave paga.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#api"><i data-lucide="play"></i>Testar a API</a>
-          <a class="btn btn-secondary" href="https://github.com/Efer-Eder/brasil-dev-kit" target="_blank" rel="noopener"><i data-lucide="github"></i>Código no GitHub</a>
-          <a class="btn btn-ghost" href="/">Voltar ao efer.online</a>
-        </div>
-      </div>
-      <figure class="term">
-        <figcaption class="term-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span><span class="sr">Exemplo de chamada: </span>GET /v1/cep/01310-100</span></figcaption>
-<pre><span class="c">$</span> <span class="p">API=efer.online/api/brasil-dev-kit</span>
-<span class="c">$</span> <span class="p">curl $API/v1/cep/01310-100</span>
+  <header class="hero wrap" data-ponto="Topo da página: o Brasil Dev Kit é um SDK TypeScript e uma API pública para dados brasileiros." data-ponto-title="Brasil Dev Kit" data-ponto-hint="Começa pelo botão azul e testa a API." data-ponto-mood="happy" data-ponto-tip="Quer ver funcionando? O playground logo abaixo chama a API de verdade.">
+    <p class="eyebrow">Open source · MIT · versão 0.1.0</p>
+    <h1 class="t-hero" id="hero-t">Brasil Dev Kit</h1>
+    <p class="t-lead">CEP, IBGE, bancos, DDD, feriados e CNPJ com tipos e erros previsíveis. Um SDK TypeScript e uma API HTTP pública. Cada resposta diz de onde veio o dado, todo erro tem um código estável e nada depende de chave paga.</p>
+    <div class="actions">
+      <a class="btn btn-lg btn-filled glass" href="#api" data-ponto="Leva pro playground, onde você chama a API de verdade." data-ponto-title="Testar a API" data-ponto-hint="Clica pra descer até lá."><svg class="ic" aria-hidden="true" style="width:20px;height:20px"><use href="#i-play"/></svg>Testar a API</a>
+      <a class="btn btn-lg btn-tinted glass" href="#sdk" data-ponto="Mostra como instalar o SDK pelo npm e como usar no código." data-ponto-title="Instalar" data-ponto-hint="Vai pra seção do SDK."><svg class="ic" aria-hidden="true" style="width:20px;height:20px"><use href="#i-package"/></svg>Instalar do npm</a>
+      <a class="btn btn-lg btn-tinted glass" href="https://github.com/Efer-Eder/brasil-dev-kit" target="_blank" rel="noopener" data-ponto="Abre o repositório no GitHub, com o código, as issues e o CHANGELOG." data-ponto-title="Código" data-ponto-hint="Abre em outra aba."><svg class="ic" aria-hidden="true" style="width:20px;height:20px"><use href="#i-github"/></svg>Código no GitHub</a>
+    </div>
+    <figure style="margin:0" class="reveal">
+      <pre class="code hero-code" data-ponto="Exemplo de chamada à API: um curl no CEP da Avenida Paulista. Repara no campo fonte, que diz qual provedor respondeu." data-ponto-title="Exemplo" data-ponto-hint="Esse mesmo CEP já vem preenchido no playground." data-ponto-mood="curious"><span class="cap">GET /v1/cep/01310-100</span><span class="c">$</span> API=efer.online/api/brasil-dev-kit
+<span class="c">$</span> curl $API/v1/cep/01310-100
 {
   <span class="k">"cep"</span>: <span class="s">"01310100"</span>,
   <span class="k">"uf"</span>: <span class="s">"SP"</span>,
@@ -294,39 +531,41 @@ section{scroll-margin-top:72px}
   <span class="k">"codigoIbgeMunicipio"</span>: <span class="s">"3550308"</span>,
   <span class="k">"fonte"</span>: { <span class="k">"provedor"</span>: <span class="s">"viacep"</span> }
 }</pre>
-      </figure>
-    </section>
+    </figure>
+  </header>
 
-    <section id="api" class="sec" aria-labelledby="api-t" data-ponto-title="Playground" data-ponto="Isso aqui chama a API de verdade, do seu navegador. Escolhe uma rota, troca o valor e manda. Repara no X-Cache: a segunda consulta do mesmo CEP já vem da memória." data-ponto-mood="terminal" data-ponto-hint="testar a API">
-      <div class="sec-head">
-        <div><span class="label">/api</span><h2 id="api-t">Teste agora, direto do navegador</h2></div>
+  <section id="api" class="section alt" aria-labelledby="api-t" data-ponto-title="Playground" data-ponto="Isso aqui chama a API de verdade, do seu navegador. Escolhe uma rota, troca o valor e manda. Repara no X-Cache: a segunda consulta do mesmo CEP já vem da memória." data-ponto-hint="Troca o valor e clica em Enviar." data-ponto-mood="focus" data-ponto-tip="Tenta mandar um CEP errado, tipo 123, pra ver como a API devolve o erro.">
+    <div class="wrap-wide">
+      <div class="sec-head reveal">
+        <span class="eyebrow">/api</span><h2 class="t-h2" id="api-t">Teste agora, direto do navegador</h2>
         <p>As chamadas abaixo vão para a API real. Sem cadastro, sem chave.</p>
       </div>
       <div class="panel play">
         <form class="play-form" id="play" novalidate>
-          <fieldset class="tabs"><legend class="sr">Rota</legend>
+          <div class="seg glass" data-ponto="Escolhe qual rota da API testar: cep, municípios, feriados, cnpj, bancos ou ddd." data-ponto-title="Rotas" data-ponto-hint="Ao trocar, o campo já vem com um exemplo.">
             <button type="button" class="tab" data-ep="cep" aria-pressed="true">cep</button>
             <button type="button" class="tab" data-ep="municipios" aria-pressed="false">municípios</button>
             <button type="button" class="tab" data-ep="feriados" aria-pressed="false">feriados</button>
             <button type="button" class="tab" data-ep="cnpj" aria-pressed="false">cnpj</button>
             <button type="button" class="tab" data-ep="bancos" aria-pressed="false">bancos</button>
             <button type="button" class="tab" data-ep="ddd" aria-pressed="false">ddd</button>
-          </fieldset>
-          <div class="field">
+          </div>
+          <div class="fld" data-ponto="Valor que vai na rota. O exemplo já vem preenchido; troca por outro e envia." data-ponto-title="Valor" data-ponto-hint="Digita e aperta Enter.">
             <label for="play-v" id="play-l">CEP</label>
-            <input id="play-v" name="v" autocomplete="off" spellcheck="false" value="01310-100">
+            <input class="field glass" id="play-v" name="v" autocomplete="off" spellcheck="false" value="01310-100">
             <p class="hint" id="play-h">8 dígitos, com ou sem hífen.</p>
           </div>
           <p class="route" id="play-r" aria-live="polite">GET /api/brasil-dev-kit/v1/cep/01310-100</p>
-          <button type="submit" class="btn btn-primary" id="play-go"><i data-lucide="send"></i>Enviar</button>
+          <button type="submit" class="btn btn-lg btn-filled glass" id="play-go" data-ponto="Manda a chamada pra API e mostra a resposta ao lado, com o status e o tempo." data-ponto-title="Enviar" data-ponto-hint="Clica pra consultar." data-ponto-mood="wow"><svg class="ic" aria-hidden="true" style="width:20px;height:20px"><use href="#i-send"/></svg>Enviar</button>
         </form>
-        <div class="play-out">
+        <div class="play-out" data-ponto="Aqui aparece a resposta da API em JSON. O status e o X-Cache ficam logo acima." data-ponto-title="Resposta" data-ponto-hint="Manda de novo e compara o X-Cache.">
           <div class="out-bar" aria-live="polite"><span class="status" id="out-s">aguardando</span><span id="out-m"></span></div>
-          <h3 class="sr" id="out-t">Resposta da API</h3><pre class="out" id="out"><span class="muted">A resposta aparece aqui.</span></pre>
+          <h3 class="sr" id="out-t">Resposta da API</h3>
+          <pre class="code out" id="out"><span class="muted">A resposta aparece aqui.</span></pre>
         </div>
       </div>
 
-      <div class="panel table-scroll" style="margin-top:12px">
+      <div class="panel table-scroll" data-ponto="Todas as rotas da API. Todas são GET, sem corpo e sem chave." data-ponto-title="Rotas" data-ponto-hint="O que cada rota devolve.">
         <table class="routes">
           <thead><tr><th scope="col">Método</th><th scope="col">Rota</th><th scope="col">O que devolve</th></tr></thead>
           <tbody>
@@ -343,19 +582,29 @@ section{scroll-margin-top:72px}
           </tbody>
         </table>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="sdk" class="sec" aria-labelledby="sdk-t" data-ponto-title="SDK" data-ponto="Se preferir rodar dentro do seu sistema, a biblioteca faz o mesmo que a API, sem passar por aqui. Ainda não está no npm, então por enquanto é a partir do código." data-ponto-mood="feliz" data-ponto-hint="usar no código">
-      <div class="sec-head">
-        <div><span class="label">/sdk</span><h2 id="sdk-t">No seu código</h2></div>
-        <p>TypeScript strict, ESM e CommonJS, zero dependência em runtime. Node 22 ou mais novo.</p>
+  <section id="sdk" class="section" aria-labelledby="sdk-t" data-ponto-title="SDK" data-ponto="Se preferir rodar dentro do seu sistema, a biblioteca faz o mesmo que a API, sem passar por aqui. A versão 0.1.0 está no npm." data-ponto-hint="Copia o comando de instalação." data-ponto-mood="happy" data-ponto-tip="Já instalou? O segundo passo mostra como tratar cada erro pelo tipo.">
+    <div class="wrap-wide">
+      <div class="sec-head reveal">
+        <span class="eyebrow">/sdk</span><h2 class="t-h2" id="sdk-t">No seu código</h2>
+        <p>TypeScript strict, ESM e CommonJS, zero dependência em runtime. Node 22.12 ou mais novo.</p>
       </div>
+      <div class="sdk-tabs"><div class="seg glass" data-ponto="Duas formas de instalar: pelo npm (versão 0.1.0) ou clonando o código, que já tem bancos e DDD." data-ponto-title="Instalação" data-ponto-hint="Alterna entre npm e código.">
+        <button type="button" class="itab" data-i="npm" aria-pressed="true">npm</button>
+        <button type="button" class="itab" data-i="src" aria-pressed="false">Do código</button>
+      </div></div>
       <ol class="steps">
-        <li class="panel step"><span class="num">1</span><div><h3>Clone e gere o build</h3><p>O pacote ainda não está publicado no npm. Até lá, use a partir do código.</p><div class="snip"><pre><code>git clone https://github.com/Efer-Eder/brasil-dev-kit.git
+        <li class="panel step"><span class="num">1</span><div><h3>Instale</h3>
+          <div data-i-panel="npm"><p>A versão 0.1.0 está publicada no npm desde 2026-11-26.</p><div class="snip"><pre class="code"><code>npm install brasil-dev-kit</code></pre><button type="button" class="btn btn-sm glass copy" data-copy data-ponto="Copia o comando de instalação." data-ponto-title="Copiar" data-ponto-hint="Cola no terminal do projeto.">Copiar</button></div>
+            <p class="nota">Bancos e DDD já estão no código da main e entram na próxima versão do npm. Para usar agora, escolha &quot;Do código&quot; acima.</p></div>
+          <div data-i-panel="src" hidden><p>O código da main inclui bancos e DDD, que a 0.1.0 do npm ainda não tem.</p><div class="snip"><pre class="code"><code>git clone https://github.com/Efer-Eder/brasil-dev-kit.git
 cd brasil-dev-kit
 pnpm install
-pnpm build</code></pre><button type="button" class="copy" data-copy>Copiar</button></div></div></li>
-        <li class="panel step"><span class="num">2</span><div><h3>Consulte e trate os erros pelo tipo</h3><p>Cada falha vira uma classe com <code>code</code> estável: <code>ValidationError</code>, <code>NotFoundError</code>, <code>RateLimitError</code>, <code>TimeoutError</code>, <code>ProviderUnavailableError</code>.</p><div class="snip"><pre><code>import { createCepClient, NotFoundError } from 'brasil-dev-kit';
+pnpm build</code></pre><button type="button" class="btn btn-sm glass copy" data-copy data-ponto="Copia os quatro comandos para clonar e gerar o build." data-ponto-title="Copiar" data-ponto-hint="Cola no terminal.">Copiar</button></div></div>
+        </div></li>
+        <li class="panel step"><span class="num">2</span><div><h3>Consulte e trate os erros pelo tipo</h3><p>Cada falha vira uma classe com <code>code</code> estável: <code>ValidationError</code>, <code>NotFoundError</code>, <code>RateLimitError</code>, <code>TimeoutError</code>, <code>ProviderUnavailableError</code>.</p><div class="snip" data-ponto="Exemplo de consulta de CEP no SDK, tratando o erro de CEP inexistente pelo tipo." data-ponto-title="Exemplo de CEP" data-ponto-hint="Copia e adapta pro seu código." data-ponto-mood="curious"><pre class="code"><code>import { createCepClient, NotFoundError } from 'brasil-dev-kit';
 
 const cep = createCepClient({ timeoutMs: 8000 });
 
@@ -365,136 +614,347 @@ try {
 } catch (error) {
   if (error instanceof NotFoundError) console.log('CEP não existe');
   else throw error;
-}</code></pre><button type="button" class="copy" data-copy>Copiar</button></div></div></li>
-        <li class="panel step"><span class="num">3</span><div><h3>Funções que não precisam de rede</h3><p>Feriados, DDD e CNPJ rodam localmente, sem requisição nenhuma.</p><div class="snip"><pre><code>import { isFeriadoNacional, getFeriadosNacionais, getDdd, validateCnpj } from 'brasil-dev-kit';
+}</code></pre><button type="button" class="btn btn-sm glass copy" data-copy>Copiar</button></div></div></li>
+        <li class="panel step"><span class="num">3</span><div><h3>Funções que não precisam de rede</h3><p>Feriados e CNPJ rodam localmente, sem requisição nenhuma. O DDD também, a partir do código da main.</p><div class="snip" data-ponto="Exemplos de funções locais: feriados, CNPJ alfanumérico e DDD. Essas não fazem requisição." data-ponto-title="Funções locais" data-ponto-hint="O getDdd só existe no código da main por enquanto." data-ponto-mood="focus"><pre class="code"><code>import { isFeriadoNacional, getFeriadosNacionais, getDdd, validateCnpj } from 'brasil-dev-kit';
 
 isFeriadoNacional('2026-11-20');    // true
 getFeriadosNacionais(2026).origem;  // 'portaria'
-getDdd('61').ufs;                   // ['DF', 'GO']
-validateCnpj('12.ABC.345/01DE-35'); // { valid: true, kind: 'alphanumeric', ... }</code></pre><button type="button" class="copy" data-copy>Copiar</button></div></div></li>
+getDdd('61').ufs;                   // ['DF', 'GO']  (main, ainda não no npm)
+validateCnpj('12.ABC.345/01DE-35'); // { valid: true, kind: 'alphanumeric', ... }</code></pre><button type="button" class="btn btn-sm glass copy" data-copy>Copiar</button></div></div></li>
       </ol>
-    </section>
+    </div>
+  </section>
 
-    <section id="fontes" class="sec" aria-labelledby="fontes-t" data-ponto-title="Fontes" data-ponto="Todo dado tem origem. Nada aqui foi inventado: cada módulo cita a documentação ou a lei que usou, e os testes conferem as respostas reais gravadas." data-ponto-mood="cor" data-ponto-hint="de onde vem cada dado">
-      <div class="sec-head">
-        <div><span class="label">/fontes</span><h2 id="fontes-t">De onde vem cada dado</h2></div>
+  <section id="fontes" class="section alt" aria-labelledby="fontes-t" data-ponto-title="Fontes" data-ponto="Todo dado tem origem. Cada módulo cita a documentação ou a lei que usou, e os testes conferem respostas reais gravadas." data-ponto-hint="De onde vem cada dado." data-ponto-mood="curious" data-ponto-tip="Cada resposta traz a fonte. No CEP, olha o campo fonte.">
+    <div class="wrap-wide">
+      <div class="sec-head reveal">
+        <span class="eyebrow">/fontes</span><h2 class="t-h2" id="fontes-t">De onde vem cada dado</h2>
         <p>A API é minha. Os dados vêm de fontes públicas, e cada resposta diz qual.</p>
       </div>
       <div class="grid3">
-        <article class="card"><span class="n">01</span><h3>CEP</h3><p>ViaCEP primeiro. Se ele estiver fora do ar, lento ou limitando, a consulta cai para a BrasilAPI. O campo <code>fonte</code> diz quem respondeu.</p><p class="src"><a href="https://viacep.com.br/" target="_blank" rel="noopener">viacep.com.br</a> · <a href="https://github.com/BrasilAPI/BrasilAPI" target="_blank" rel="noopener">BrasilAPI</a></p></article>
-        <article class="card"><span class="n">02</span><h3>UFs e municípios</h3><p>API de Localidades do IBGE, a fonte oficial. Códigos sempre como texto, para bater com o código do município no CEP.</p><p class="src"><a href="https://servicodados.ibge.gov.br/api/docs/localidades" target="_blank" rel="noopener">servicodados.ibge.gov.br</a></p></article>
-        <article class="card"><span class="n">03</span><h3>Feriados</h3><p>Leis federais para os feriados e a portaria anual do governo federal para os pontos facultativos. Ano sem portaria publicada vem só com o que está em lei, e avisa.</p><p class="src">Leis 662/1949, 6.802/1980, 14.759/2023 · Portarias MGI</p></article>
-        <article class="card"><span class="n">04</span><h3>CNPJ</h3><p>Cálculo local dos dígitos verificadores, inclusive do CNPJ alfanumérico, conforme o manual oficial. Valida formato, não consulta cadastro.</p><p class="src">IN RFB nº 2.229/2024 · manual de DV do Serpro</p></article>
-        <article class="card"><span class="n">05</span><h3>Bancos</h3><p>Lista de participantes do STR que o Banco Central publica todo dia. Busca por código COMPE ou ISPB; quem não tem código de compensação vem com <code>codigo: null</code>.</p><p class="src"><a href="https://dadosabertos.bcb.gov.br/dataset/lista-de-participantes-do-str" target="_blank" rel="noopener">dadosabertos.bcb.gov.br</a> · ODbL</p></article>
-        <article class="card"><span class="n">06</span><h3>DDD</h3><p>Plano Geral de Códigos Nacionais da Anatel, embutido no pacote: os 5571 municípios, sem rede. Alguns DDDs cruzam a divisa, por isso cada um traz a lista de UFs.</p><p class="src"><a href="https://dados.gov.br/dados/conjuntos-dados/codigos-nacionais-cn" target="_blank" rel="noopener">dados.gov.br</a> · domínio público</p></article>
+        <article class="card" data-ponto="CEP: consulta o ViaCEP e, se ele falhar, cai para a BrasilAPI." data-ponto-title="CEP"><span class="n">01</span><h3>CEP</h3><p>ViaCEP primeiro. Se ele estiver fora do ar, lento ou limitando, a consulta cai para a BrasilAPI. O campo <code>fonte</code> diz quem respondeu.</p><p class="src"><a href="https://viacep.com.br/" target="_blank" rel="noopener">viacep.com.br</a> · <a href="https://github.com/BrasilAPI/BrasilAPI" target="_blank" rel="noopener">BrasilAPI</a></p></article>
+        <article class="card" data-ponto="UFs e municípios vêm da API de Localidades do IBGE." data-ponto-title="IBGE"><span class="n">02</span><h3>UFs e municípios</h3><p>API de Localidades do IBGE, a fonte oficial. Códigos sempre como texto, para bater com o código do município no CEP.</p><p class="src"><a href="https://servicodados.ibge.gov.br/api/docs/localidades" target="_blank" rel="noopener">servicodados.ibge.gov.br</a></p></article>
+        <article class="card" data-ponto="Feriados nacionais vêm de leis federais, e os pontos facultativos da portaria anual." data-ponto-title="Feriados"><span class="n">03</span><h3>Feriados</h3><p>Leis federais para os feriados e a portaria anual do governo federal para os pontos facultativos. Ano sem portaria publicada vem só com o que está em lei, e avisa.</p><p class="src">Leis 662/1949, 6.802/1980, 14.759/2023 · Portarias MGI</p></article>
+        <article class="card" data-ponto="O CNPJ é validado por cálculo local, inclusive o alfanumérico. Não consulta a Receita." data-ponto-title="CNPJ"><span class="n">04</span><h3>CNPJ</h3><p>Cálculo local dos dígitos verificadores, inclusive do CNPJ alfanumérico, conforme o manual oficial. Valida formato, não consulta cadastro.</p><p class="src">IN RFB nº 2.229/2024 · manual de DV do Serpro</p></article>
+        <article class="card" data-ponto="Bancos vêm da lista de participantes do STR, publicada pelo Banco Central." data-ponto-title="Bancos"><span class="n">05</span><h3>Bancos</h3><p>Lista de participantes do STR que o Banco Central publica todo dia. Busca por código COMPE ou ISPB; quem não tem código de compensação vem com <code>codigo: null</code>.</p><p class="src"><a href="https://dadosabertos.bcb.gov.br/dataset/lista-de-participantes-do-str" target="_blank" rel="noopener">dadosabertos.bcb.gov.br</a> · ODbL</p></article>
+        <article class="card" data-ponto="O DDD vem do plano de numeração da Anatel, embutido no pacote." data-ponto-title="DDD"><span class="n">06</span><h3>DDD</h3><p>Plano Geral de Códigos Nacionais da Anatel, embutido no pacote: os 5571 municípios, sem rede. Alguns DDDs cruzam a divisa, por isso cada um traz a lista de UFs.</p><p class="src"><a href="https://dados.gov.br/dados/conjuntos-dados/codigos-nacionais-cn" target="_blank" rel="noopener">dados.gov.br</a> · domínio público</p></article>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="limites" class="sec" aria-labelledby="lim-t" data-ponto-title="Limites" data-ponto="Esses números foram medidos, não chutados. O limite por IP existe para a API continuar de pé para todo mundo, e o cache protege os serviços públicos que ficam atrás de mim." data-ponto-mood="deploy" data-ponto-hint="os números">
-      <div class="sec-head">
-        <div><span class="label">/limites</span><h2 id="lim-t">Limites e números</h2></div>
+  <section id="limites" class="section sec-dark" aria-labelledby="lim-t" data-ponto-title="Limites" data-ponto="Esses números foram medidos. O limite por IP existe para a API continuar de pé para todo mundo, e o cache protege os serviços públicos que ficam atrás dela." data-ponto-hint="Os números da API." data-ponto-mood="focus" data-ponto-tip="Vai usar bastante? Rode o SDK no seu servidor, o código é o mesmo.">
+    <div class="wrap-wide">
+      <div class="sec-head reveal">
+        <span class="eyebrow">/limites</span><h2 class="t-h2" id="lim-t">Limites e números</h2>
         <p>Gratuita e sem SLA. Para uso pesado, rode o SDK no seu servidor.</p>
       </div>
       <div class="grid3">
-        <div class="card fact"><b class="mono">10 req/s</b><span>por IP, com rajada de 30. Acima disso: <code>429</code> com <code>Retry-After</code>.</span></div>
-        <div class="card fact"><b class="mono">7 dias</b><span>de cache para cada CEP encontrado. CEP inexistente fica 6 horas; UFs e municípios, 24 horas.</span></div>
-        <div class="card fact"><b class="mono">~880 req/s</b><span>medidos no servidor com cache quente, usando meia CPU. Mediana de 6 ms.</span></div>
-        <div class="card fact"><b class="mono">4 s</b><span>de timeout por provedor. Com fallback, uma consulta de CEP leva no máximo cerca de 8 s.</span></div>
-        <div class="card fact"><b class="mono">4 req/s</b><span>no máximo para cada provedor externo, para não sobrecarregar serviços gratuitos.</span></div>
-        <div class="card fact"><b class="mono">0</b><span>IPs ou consultas guardados em log da aplicação. Só contadores agregados.</span></div>
+        <div class="card fact" data-ponto="Limite por IP: 10 requisições por segundo, com rajada de 30. Passou disso, volta 429 com Retry-After." data-ponto-title="Limite por IP"><b>10 req/s</b><span>por IP, com rajada de 30. Acima disso: <code>429</code> com <code>Retry-After</code>.</span></div>
+        <div class="card fact" data-ponto="Cache: CEP encontrado fica 7 dias, inexistente 6 horas, UFs e municípios 24 horas." data-ponto-title="Cache"><b>7 dias</b><span>de cache para cada CEP encontrado. CEP inexistente fica 6 horas; UFs e municípios, 24 horas.</span></div>
+        <div class="card fact" data-ponto="Vazão medida no servidor com cache quente, usando meia CPU." data-ponto-title="Vazão"><b>~880 req/s</b><span>medidos no servidor com cache quente, usando meia CPU. Mediana de 6 ms.</span></div>
+        <div class="card fact" data-ponto="Timeout de 4 segundos por provedor. Com o fallback, o CEP leva até uns 8 segundos no pior caso." data-ponto-title="Timeout"><b>4 s</b><span>de timeout por provedor. Com fallback, uma consulta de CEP leva no máximo cerca de 8 s.</span></div>
+        <div class="card fact" data-ponto="Cada provedor externo recebe no máximo 4 requisições por segundo, para não sobrecarregar serviços gratuitos." data-ponto-title="Provedores"><b>4 req/s</b><span>no máximo para cada provedor externo, para não sobrecarregar serviços gratuitos.</span></div>
+        <div class="card fact" data-ponto="A aplicação não guarda IP nem o que foi consultado, só contadores agregados." data-ponto-title="Privacidade"><b>0</b><span>IPs ou consultas guardados em log da aplicação. Só contadores agregados.</span></div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="github" class="sec" aria-labelledby="gh-t" data-ponto-title="GitHub" data-ponto="Esses números vêm do GitHub de verdade, com cache de 10 minutos. Se quiser ajudar, uma estrela, uma issue ou um pull request já fazem diferença." data-ponto-mood="levelup" data-ponto-hint="o projeto no GitHub">
-      <div class="sec-head">
-        <div><span class="label">/github</span><h2 id="gh-t">O projeto no GitHub</h2></div>
+  <section id="github" class="section" aria-labelledby="gh-t" data-ponto-title="GitHub" data-ponto="Esses números vêm do GitHub de verdade, com cache de 10 minutos. Se quiser ajudar, uma estrela, uma issue ou um pull request já fazem diferença." data-ponto-hint="O projeto no GitHub." data-ponto-mood="happy" data-ponto-tip="Achou um erro nos dados? Abre uma issue com a fonte oficial que mostra o certo.">
+    <div class="wrap-wide">
+      <div class="sec-head reveal">
+        <span class="eyebrow">/github</span><h2 class="t-h2" id="gh-t">O projeto no GitHub</h2>
         <p>Dados ao vivo do repositório, atualizados a cada 10 minutos.</p>
       </div>
       <div class="panel gh" id="gh" aria-busy="true">
         <div class="gh-stats">
-          <div class="gh-stat"><b id="gh-stars"><span class="sk"></span></b><span><i data-lucide="star"></i>Estrelas</span></div>
-          <div class="gh-stat"><b id="gh-forks"><span class="sk"></span></b><span><i data-lucide="git-fork"></i>Forks</span></div>
-          <div class="gh-stat"><b id="gh-issues"><span class="sk"></span></b><span><i data-lucide="circle-dot"></i>Issues abertas</span></div>
-          <div class="gh-stat"><b id="gh-prs"><span class="sk"></span></b><span><i data-lucide="git-pull-request"></i>PRs abertos</span></div>
-          <div class="gh-stat"><b id="gh-commits-n"><span class="sk"></span></b><span><i data-lucide="git-commit-horizontal"></i>Commits</span></div>
-          <div class="gh-stat"><b id="gh-people-n"><span class="sk"></span></b><span><i data-lucide="users"></i>Contribuidores</span></div>
+          <div class="gh-stat"><b id="gh-stars"><span class="sk"></span></b><span><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>Estrelas</span></div>
+          <div class="gh-stat"><b id="gh-forks"><span class="sk"></span></b><span><svg class="ic" aria-hidden="true"><use href="#i-fork"/></svg>Forks</span></div>
+          <div class="gh-stat"><b id="gh-issues"><span class="sk"></span></b><span><svg class="ic" aria-hidden="true"><use href="#i-issue"/></svg>Issues abertas</span></div>
+          <div class="gh-stat"><b id="gh-prs"><span class="sk"></span></b><span><svg class="ic" aria-hidden="true"><use href="#i-pr"/></svg>PRs abertos</span></div>
+          <div class="gh-stat"><b id="gh-commits-n"><span class="sk"></span></b><span><svg class="ic" aria-hidden="true"><use href="#i-commit"/></svg>Commits</span></div>
+          <div class="gh-stat"><b id="gh-people-n"><span class="sk"></span></b><span><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg>Contribuidores</span></div>
         </div>
         <div class="gh-ci" id="gh-ci"><span class="status" id="gh-ci-s">CI</span><span id="gh-ci-t">carregando o status do CI</span></div>
         <div class="gh-cols">
           <div class="gh-col">
-            <h3>últimos commits</h3>
+            <h3>Últimos commits</h3>
             <ul class="gh-commits" id="gh-commits"><li><span class="sk"></span><span><span class="sk" style="width:70%"></span></span></li></ul>
           </div>
           <div class="gh-col">
-            <h3>contribuidores</h3>
+            <h3>Contribuidores</h3>
             <div class="gh-people" id="gh-people"><span class="sk" style="width:120px;height:32px;border-radius:999px"></span></div>
             <div class="gh-cta">
-              <a class="btn btn-secondary" href="https://github.com/Efer-Eder/brasil-dev-kit" target="_blank" rel="noopener"><i data-lucide="star"></i>Dar uma estrela</a>
-              <a class="btn btn-ghost" href="https://github.com/Efer-Eder/brasil-dev-kit/issues/new" target="_blank" rel="noopener"><i data-lucide="circle-dot"></i>Abrir issue</a>
-              <a class="btn btn-ghost" href="https://github.com/Efer-Eder/brasil-dev-kit/pulls" target="_blank" rel="noopener"><i data-lucide="git-pull-request"></i>Pull requests</a>
+              <a class="btn btn-sm glass" href="https://github.com/Efer-Eder/brasil-dev-kit" target="_blank" rel="noopener" data-ponto="Abre o repositório pra você dar uma estrela." data-ponto-title="Estrela" data-ponto-hint="Ajuda o projeto a ser achado."><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>Dar uma estrela</a>
+              <a class="btn btn-sm glass" href="https://github.com/Efer-Eder/brasil-dev-kit/issues/new" target="_blank" rel="noopener" data-ponto="Abre o formulário de nova issue no GitHub." data-ponto-title="Issue" data-ponto-hint="Conta o que você viu e cita a fonte."><svg class="ic" aria-hidden="true"><use href="#i-issue"/></svg>Abrir issue</a>
+              <a class="btn btn-sm glass" href="https://github.com/Efer-Eder/brasil-dev-kit/pulls" target="_blank" rel="noopener" data-ponto="Lista os pull requests do projeto." data-ponto-title="Pull requests" data-ponto-hint="Leia o CONTRIBUTING antes de mandar um."><svg class="ic" aria-hidden="true"><use href="#i-pr"/></svg>Pull requests</a>
             </div>
           </div>
         </div>
         <p class="gh-foot" id="gh-foot">fonte: api.github.com</p>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="estado" class="sec" aria-labelledby="estado-t">
-      <div class="sec-head">
-        <div><span class="label">/estado</span><h2 id="estado-t">O que já existe</h2></div>
-        <p>Histórico completo no <a href="https://github.com/Efer-Eder/brasil-dev-kit/blob/main/CHANGELOG.md" target="_blank" rel="noopener" style="color:var(--text-1)">CHANGELOG</a>.</p>
+  <section id="estado" class="section alt" aria-labelledby="estado-t" data-ponto-title="Estado" data-ponto="O que já está pronto e o que vem a seguir. O histórico completo fica no CHANGELOG do repositório." data-ponto-hint="Lê o CHANGELOG pro detalhe." data-ponto-mood="curious">
+    <div class="wrap-wide">
+      <div class="sec-head reveal">
+        <span class="eyebrow">/estado</span><h2 class="t-h2" id="estado-t">O que já existe</h2>
+        <p>Histórico completo no <a href="https://github.com/Efer-Eder/brasil-dev-kit/blob/main/CHANGELOG.md" target="_blank" rel="noopener">CHANGELOG</a>.</p>
       </div>
-      <ul class="panel state">
-        <li><span class="badge ok">pronto</span><span class="txt">CEP, UFs, municípios, bancos, DDD, feriados e CNPJ <span>na biblioteca e na API</span></span></li>
+      <ul class="panel state" style="max-width:820px;margin:0 auto">
+        <li><span class="badge ok">pronto</span><span class="txt">CEP, UFs, municípios, bancos, DDD, feriados e CNPJ <span>na biblioteca (código da main) e na API</span></span></li>
         <li><span class="badge ok">pronto</span><span class="txt">Cliente HTTP com timeout e cancelamento <span>e erros tipados</span></span></li>
         <li><span class="badge ok">pronto</span><span class="txt">CI no Windows e no Linux <span>com testes contra respostas reais gravadas</span></span></li>
         <li><span class="badge ok">pronto</span><span class="txt">Retries com backoff e cache <span>dentro da biblioteca</span></span></li>
         <li><span class="badge ok">pronto</span><span class="txt">Fachada <code>createBrasilDevKit()</code> <span>com todos os módulos e opções comuns</span></span></li>
-        <li><span class="badge">próximo</span><span class="txt">Publicação no npm <span>e o primeiro release v0.1.0</span></span></li>
+        <li><span class="badge ok">pronto</span><span class="txt">Publicação no npm <span>versão 0.1.0, em 2026-11-26</span></span></li>
+        <li><span class="badge">próximo</span><span class="txt">Bancos e DDD no npm <span>estão na main e saem na próxima versão</span></span></li>
       </ul>
-    </section>
+    </div>
+  </section>
 
-    <section id="faq" class="sec" aria-labelledby="faq-t">
-      <div class="sec-head">
-        <div><span class="label">/perguntas</span><h2 id="faq-t">Perguntas frequentes</h2></div>
-        <p>Clica numa pergunta que o Ponto responde.</p>
+  <section id="faq" class="section" aria-labelledby="faq-t" data-ponto-title="Perguntas" data-ponto="As dúvidas mais comuns sobre a API e o SDK. Se a sua não estiver aqui, pergunta pra mim." data-ponto-hint="Clica numa pergunta." data-ponto-mood="happy">
+    <div class="wrap-wide">
+      <div class="sec-head reveal">
+        <span class="eyebrow">/perguntas</span><h2 class="t-h2" id="faq-t">Perguntas frequentes</h2>
+        <p>Não achou a sua? Toca em Perguntas na barra e fala comigo.</p>
       </div>
       <div class="panel faq">
-        <details class="faq-i" data-ponto-faq><summary>Posso usar a API em produção?<span class="faq-ic" aria-hidden="true"></span></summary><p>Pode, sabendo que é gratuita e sem garantia de disponibilidade. Para tráfego alto ou algo crítico, rode o SDK no seu próprio servidor: o código é o mesmo.</p></details>
-        <details class="faq-i" data-ponto-faq><summary>Por que a primeira consulta de um CEP demora mais?<span class="faq-ic" aria-hidden="true"></span></summary><p>Porque ela vai até o provedor público. A partir daí o CEP fica em cache por 7 dias e responde em poucos milissegundos. O cabeçalho X-Cache mostra se foi HIT ou MISS.</p></details>
-        <details class="faq-i" data-ponto-faq><summary>A validação de CNPJ diz se a empresa existe?<span class="faq-ic" aria-hidden="true"></span></summary><p>Não. Ela confere formato e dígitos verificadores, inclusive do CNPJ alfanumérico. Existência e situação cadastral só a Receita Federal informa.</p></details>
-        <details class="faq-i" data-ponto-faq><summary>Os feriados incluem os estaduais e municipais?<span class="faq-ic" aria-hidden="true"></span></summary><p>Ainda não. Hoje são os feriados nacionais e os pontos facultativos do governo federal, cada um com a lei ou portaria de origem.</p></details>
-        <details class="faq-i" data-ponto-faq><summary>Por que não tem a lista de participantes do Pix?<span class="faq-ic" aria-hidden="true"></span></summary><p>O Banco Central publica essa lista num arquivo que troca de nome todo dia e não está no portal de dados abertos. Sem um endereço estável e documentado, prefiro não integrar. A lista do STR, que está no portal, cobre o código e o ISPB dos bancos.</p></details>
-        <details class="faq-i" data-ponto-faq><summary>Vocês guardam o que eu consulto?<span class="faq-ic" aria-hidden="true"></span></summary><p>A aplicação não registra IP nem o que foi consultado, só contadores agregados. O cache guarda o dado público do CEP, não quem pediu.</p></details>
-        <details class="faq-i" data-ponto-faq><summary>Como contribuo?<span class="faq-ic" aria-hidden="true"></span></summary><p>Abre uma issue ou um pull request no GitHub. O CONTRIBUTING explica o padrão: testes junto com o código e nenhuma integração sem documentação oficial citada.</p></details>
+        <details><summary>Posso usar a API em produção?</summary><p>Pode, sabendo que é gratuita e sem garantia de disponibilidade. Para tráfego alto ou algo crítico, rode o SDK no seu próprio servidor: o código é o mesmo.</p></details>
+        <details><summary>Por que a primeira consulta de um CEP demora mais?</summary><p>Porque ela vai até o provedor público. A partir daí o CEP fica em cache por 7 dias e responde em poucos milissegundos. O cabeçalho X-Cache mostra se foi HIT ou MISS.</p></details>
+        <details><summary>A validação de CNPJ diz se a empresa existe?</summary><p>Não. Ela confere formato e dígitos verificadores, inclusive do CNPJ alfanumérico. Existência e situação cadastral só a Receita Federal informa.</p></details>
+        <details><summary>Os feriados incluem os estaduais e municipais?</summary><p>Ainda não. Hoje são os feriados nacionais e os pontos facultativos do governo federal, cada um com a lei ou portaria de origem.</p></details>
+        <details><summary>Por que não tem a lista de participantes do Pix?</summary><p>O Banco Central publica essa lista num arquivo que troca de nome todo dia e não está no portal de dados abertos. Sem um endereço estável e documentado, prefiro não integrar. A lista do STR, que está no portal, cobre o código e o ISPB dos bancos.</p></details>
+        <details><summary>A API guarda o que eu consulto?</summary><p>A aplicação não registra IP nem o que foi consultado, só contadores agregados. O cache guarda o dado público do CEP, não quem pediu.</p></details>
+        <details><summary>Como contribuo?</summary><p>Abre uma issue ou um pull request no GitHub. O CONTRIBUTING explica o padrão: testes junto com o código e nenhuma integração sem documentação oficial citada.</p></details>
       </div>
-    </section>
-
-  </div>
+    </div>
+  </section>
 </main>
 
-<footer class="footer">
-  <div class="wrap">
-    <div class="left">
-      <a class="brand" href="/" aria-label="efer.online, início"><span class="mark" aria-hidden="true">e</span><span>efer<span class="dim">.online</span></span></a>
-      <span>© <span id="ano">2026</span> Efer</span>
+<footer class="fc-palco" data-ponto="Rodapé do site: todos os projetos, o GitHub e um atalho pra me perguntar qualquer coisa." data-ponto-title="Rodapé" data-ponto-hint="Pergunta no campo da direita.">
+  <div class="fc-card glass" style="position:relative">
+    <span class="fc-ponto" data-ponto-ninho aria-hidden="true"></span>
+    <div class="fc-head">
+      <div><h3>efer<span class="marca-dot">.</span>online</h3><p>Projetos open source, jogos e ferramentas, feitos e mantidos por Efer Eder.</p></div>
+      <div class="fc-status">
+        <span class="chip glass"><span class="dot"></span>9 projetos no ar</span>
+        <span class="chip glass"><span class="dot"></span>5 open source</span>
+        <a class="chip glass" href="/#infra-t" style="text-decoration:none">Ver status</a>
+      </div>
     </div>
-    <nav class="links" aria-label="Rodapé">
-      <a href="/">Início</a>
-      <a href="/api/brasil-dev-kit/">API</a>
-      <a href="https://github.com/Efer-Eder/brasil-dev-kit" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://github.com/Efer-Eder/brasil-dev-kit/blob/main/docs/api.md" target="_blank" rel="noopener">Documentação</a>
-    </nav>
-    <div class="meta">Brasil Dev Kit · licença MIT · dados de fontes públicas, citadas em cada resposta.</div>
+    <div class="fc-grid">
+      <div class="ft-col"><h4>Open source</h4><ul>
+        <li><a href="/projeto/brasil-dev-kit/">Brasil Dev Kit</a></li>
+        <li><a href="/projeto/brasil-tax-playground">Brasil Tax Playground</a></li>
+        <li><a href="/projeto/agent-orchestra/">Agent Orchestra</a></li>
+        <li><a href="/projeto/contraprova/">Contraprova</a></li>
+        <li><a href="/projeto/qr-livre/">QR Livre</a></li></ul></div>
+      <div class="ft-col"><h4>Jogos e CS2</h4><ul>
+        <li><a href="/jogo/fdpsa/">FDP S/A</a><span class="tag">+18</span></li>
+        <li><a href="/jogo/cs2-life/">CS2 Life</a></li>
+        <li><a href="/projeto/revengy-cs2/">Revengy</a></li></ul></div>
+      <div class="ft-col"><h4>Ferramentas</h4><ul>
+        <li><a href="/projeto/gerenciador-de-rede/">Gerenciador de Rede</a></li>
+        <li><a href="/api/brasil-dev-kit/">API pública</a></li></ul></div>
+      <div class="ft-col"><h4>Site</h4><ul>
+        <li><a href="/">Início</a></li>
+        <li><a href="/#atualizacoes">Novidades</a></li>
+        <li><a href="/#contribuicoes">Contribuições</a></li>
+        <li><a href="https://github.com/Efer-Eder">GitHub</a></li></ul></div>
+      <form class="fc-perg glass" data-ponto-pergunta>
+        <h4>Pergunta pro Ponto</h4>
+        <p>Ele responde sobre qualquer projeto do site.</p>
+        <input class="field glass" placeholder="Ex.: a API é grátis?" aria-label="Pergunta para o Ponto">
+      </form>
+    </div>
+    <div class="fc-base">
+      <span class="ft-legal">© 2026 Efer Eder</span>
+      <span class="ft-legal"><a href="https://github.com/Efer-Eder">github.com/Efer-Eder</a> · <a href="#conteudo">Voltar ao topo</a></span>
+    </div>
   </div>
 </footer>
+<script>
+  document.querySelectorAll('[data-ponto-pergunta]').forEach((f) => {
+    f.addEventListener("submit", (e) => {
+      e.preventDefault();
+      var campo = f.querySelector('input'), t = campo.value.trim();
+      if (!t || !window.Ponto) return;
+      var r = Ponto.ask(t), c = Ponto.companionInstance;
+      if (c) c.say(r?.found ? r.text : 'Ainda não sei responder isso. Tenta perguntar de outro jeito.', { title: r?.found ? r.title : 'Ponto' });
+      campo.value = '';
+    });
+  });
+</script>
 
-<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<template id="ponto-faq">
+  <details data-ponto-faq data-ponto-keywords="o que e brasil dev kit sdk api projeto dados brasileiros"><summary>O que é o Brasil Dev Kit?</summary><p>Um SDK TypeScript e uma API HTTP pública para dados brasileiros: CEP, UFs e municípios do IBGE, bancos, DDD, feriados nacionais e validação de CNPJ, inclusive o alfanumérico.</p></details>
+  <details data-ponto-faq data-ponto-keywords="como uso usar comecar instalar curl npm playground"><summary>Como eu uso?</summary><p>Pela API, é só um GET, sem chave: o playground desta página já faz isso. Pelo SDK, rode npm install brasil-dev-kit (Node 22.12 ou mais novo).</p></details>
+  <details data-ponto-faq data-ponto-keywords="gratis grátis open source licenca mit custo chave cadastro"><summary>É grátis? É open source?</summary><p>Sim. A licença é MIT, a API não pede cadastro nem chave e nada depende de serviço pago. Ela é gratuita e sem SLA.</p></details>
+  <details data-ponto-faq data-ponto-keywords="codigo github repositorio onde fonte"><summary>Onde está o código?</summary><p>No GitHub, em Efer-Eder/brasil-dev-kit. Lá também ficam o CHANGELOG, o CONTRIBUTING e a documentação da API.</p></details>
+  <details data-ponto-faq data-ponto-keywords="quem fez autor criador mantem"><summary>Quem fez?</summary><p>O Efer Eder, que também mantém o projeto e a API.</p></details>
+  <details data-ponto-faq data-ponto-keywords="npm publicado pacote versao instalar bancos ddd"><summary>Está no npm?</summary><p>Está: a versão 0.1.0 foi publicada em 2026-11-26. Bancos e DDD já estão na main, mas entram só na próxima versão; para usar agora, clone o repositório.</p></details>
+  <details data-ponto-faq data-ponto-keywords="producao produção sla disponibilidade confiavel"><summary>Posso usar a API em produção?</summary><p>Pode, sabendo que é gratuita e sem garantia de disponibilidade. Para tráfego alto ou algo crítico, rode o SDK no seu próprio servidor: o código é o mesmo.</p></details>
+  <details data-ponto-faq data-ponto-keywords="limite limites rate 429 requisicoes por segundo ip rajada"><summary>Qual o limite de uso?</summary><p>10 requisições por segundo por IP, com rajada de 30. Acima disso a API responde 429 com o cabeçalho Retry-After. Espera 1 segundo e manda de novo.</p></details>
+  <details data-ponto-faq data-ponto-keywords="cep demora lento cache primeira consulta x-cache hit miss"><summary>Por que a primeira consulta de um CEP demora mais?</summary><p>Porque ela vai até o provedor público. Depois o CEP fica em cache por 7 dias e responde em poucos milissegundos. O cabeçalho X-Cache mostra HIT ou MISS.</p></details>
+  <details data-ponto-faq data-ponto-keywords="cep fonte provedor viacep brasilapi origem"><summary>De onde vem o CEP?</summary><p>Do ViaCEP primeiro. Se ele estiver fora do ar, lento ou limitando, a consulta cai para a BrasilAPI. O campo fonte da resposta diz quem respondeu.</p></details>
+  <details data-ponto-faq data-ponto-keywords="cnpj valida existe empresa receita alfanumerico"><summary>A validação de CNPJ diz se a empresa existe?</summary><p>Não. Ela confere formato e dígitos verificadores, inclusive do CNPJ alfanumérico. Existência e situação cadastral só a Receita Federal informa.</p></details>
+  <details data-ponto-faq data-ponto-keywords="feriados estaduais municipais nacionais portaria"><summary>Os feriados incluem os estaduais e municipais?</summary><p>Ainda não. Hoje são os feriados nacionais e os pontos facultativos do governo federal, cada um com a lei ou portaria de origem. Aceita anos de 2024 a 2099.</p></details>
+  <details data-ponto-faq data-ponto-keywords="pix participantes lista banco central bancos ispb compe"><summary>Por que não tem a lista de participantes do Pix?</summary><p>O Banco Central publica essa lista num arquivo que troca de nome todo dia e não está no portal de dados abertos. Sem endereço estável e documentado, o projeto não integra. A lista do STR cobre o código e o ISPB dos bancos.</p></details>
+  <details data-ponto-faq data-ponto-keywords="privacidade guarda log ip consulta dados lgpd"><summary>A API guarda o que eu consulto?</summary><p>A aplicação não registra IP nem o que foi consultado, só contadores agregados. O cache guarda o dado público do CEP, não quem pediu.</p></details>
+  <details data-ponto-faq data-ponto-keywords="contribuir contribuo issue pull request pr ajudar"><summary>Como contribuo?</summary><p>Abre uma issue ou um pull request no GitHub. O CONTRIBUTING explica o padrão: testes junto com o código e nenhuma integração sem documentação oficial citada.</p></details>
+</template>
+
 <script>
 (() => {
-  if (window.lucide) lucide.createIcons({ attrs: { 'stroke-width': 1.5 } });
-  var ano = document.getElementById('ano');
-  if (ano) ano.textContent = String(new Date().getFullYear());
+  "use strict";
+  if (window.__aluminio) return; window.__aluminio = true;
+  document.documentElement.classList.add("js");
+
+  var BOTOES = ".glass.btn, .glass[data-mola]";
+  var SUPERFICIES = ".card, [data-tilt]";
+  var fino = matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  function mola(el) {
+    if (el._mola) return el._mola;
+    var m = { x: 0, y: 0, s: 1, vx: 0, vy: 0, vs: 0, tx: 0, ty: 0, ts: 1, rodando: false };
+    function passo() {
+      var k = 0.16, a = 0.74;
+      m.vx = (m.vx + (m.tx - m.x) * k) * a; m.x += m.vx;
+      m.vy = (m.vy + (m.ty - m.y) * k) * a; m.y += m.vy;
+      m.vs = (m.vs + (m.ts - m.s) * k) * a; m.s += m.vs;
+      var parado = Math.abs(m.tx - m.x) < 0.01 && Math.abs(m.ty - m.y) < 0.01 && Math.abs(m.ts - m.s) < 0.0005 &&
+        Math.abs(m.vx) + Math.abs(m.vy) + Math.abs(m.vs) < 0.002;
+      if (parado && m.ts === 1 && m.tx === 0 && m.ty === 0) {
+        el.style.translate = ""; el.style.scale = ""; m.rodando = false; return;
+      }
+      el.style.translate = m.x.toFixed(2) + "px " + m.y.toFixed(2) + "px";
+      el.style.scale = m.s.toFixed(4);
+      requestAnimationFrame(passo);
+    }
+    m.ir = () => { if (!m.rodando) { m.rodando = true; requestAnimationFrame(passo); } };
+    el._mola = m; return m;
+  }
+
+  function hoverMouse() {
+    var botao = null, sup = null;
+    function soltarBotao() {
+      if (!botao) return; botao.removeAttribute("data-hover");
+      var m = mola(botao); m.tx = 0; m.ty = 0; m.ts = 1; m.ir(); botao = null;
+    }
+    function soltarSup() {
+      if (!sup) return; sup.removeAttribute("data-hover");
+      sup.style.setProperty("--rx", "0deg"); sup.style.setProperty("--ry", "0deg"); sup = null;
+    }
+    document.addEventListener("pointermove", (e) => {
+      var alvo = e.target instanceof Element ? e.target : null;
+      var b = alvo?.closest(BOTOES);
+      if (b && (b.disabled || b.getAttribute("aria-disabled") === "true")) b = null;
+      if (b !== botao) { soltarBotao(); botao = b; if (b) b.setAttribute("data-hover", ""); }
+      if (b) {
+        const r = b.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+        b.style.setProperty("--lg-x", (px * 100).toFixed(1) + "%");
+        b.style.setProperty("--lg-y", (py * 100).toFixed(1) + "%");
+        if (!b.hasAttribute("data-pressed")) { const m = mola(b); m.tx = (px - 0.5) * 7; m.ty = (py - 0.5) * 5; m.ts = 1.07; m.ir(); }
+      }
+      const s = alvo?.closest(SUPERFICIES);
+      if (s !== sup) { soltarSup(); sup = s; if (s) s.setAttribute("data-hover", ""); }
+      if (s) {
+        const q = s.getBoundingClientRect();
+        const qx = (e.clientX - q.left) / q.width, qy = (e.clientY - q.top) / q.height;
+        s.style.setProperty("--x", (e.clientX - q.left).toFixed(0) + "px");
+        s.style.setProperty("--y", (e.clientY - q.top).toFixed(0) + "px");
+        const f = s.hasAttribute("data-tilt") ? Number(s.getAttribute("data-tilt")) || 3 : (q.width > 700 ? 1.6 : 3);
+        s.style.setProperty("--rx", ((qx - 0.5) * f).toFixed(2) + "deg");
+        s.style.setProperty("--ry", ((0.5 - qy) * f).toFixed(2) + "deg");
+      }
+    }, { passive: true });
+    document.addEventListener("pointerout", (e) => { if (!e.relatedTarget) { soltarBotao(); soltarSup(); } }, { passive: true });
+  }
+  if (fino) hoverMouse();
+
+  document.addEventListener("pointerdown", (e) => {
+    var b = e.target instanceof Element && e.target.closest(BOTOES);
+    if (!b) return;
+    var r = b.getBoundingClientRect();
+    b.style.setProperty("--lg-x", ((e.clientX - r.left) / r.width * 100).toFixed(1) + "%");
+    b.style.setProperty("--lg-y", ((e.clientY - r.top) / r.height * 100).toFixed(1) + "%");
+    b.setAttribute("data-pressed", "");
+    var m = mola(b); m.ts = 1.1; m.rodando = false; m.ir();
+    var up = () => {
+      b.removeAttribute("data-pressed"); m.ts = fino && b.hasAttribute("data-hover") ? 1.07 : 1; m.ir();
+      removeEventListener("pointerup", up); removeEventListener("pointercancel", up);
+    };
+    addEventListener("pointerup", up); addEventListener("pointercancel", up);
+  }, { passive: true });
+
+  function navAdaptativa() {
+    var nav = document.querySelector(".nav-wrap"); if (!nav) return;
+    var pend = false;
+    function conferir() {
+      pend = false;
+      var els = document.elementsFromPoint(innerWidth / 2, 38);
+      var escuro = els.some((el) => el.closest?.(".sec-dark") && !el.closest(".nav-wrap"));
+      nav.classList.toggle("nav-dark", escuro);
+      if (escuro) nav.setAttribute("data-theme", "dark"); else nav.removeAttribute("data-theme");
+    }
+    function agendar() { if (!pend) { pend = true; requestAnimationFrame(conferir); } }
+    addEventListener("scroll", agendar, { passive: true }); addEventListener("resize", agendar, { passive: true });
+    conferir();
+  }
+
+  function reveal() {
+    var els = document.querySelectorAll(".reveal");
+    if (!("IntersectionObserver" in window)) { els.forEach((el) => { el.classList.add("in"); }); return; }
+    var io = new IntersectionObserver((ents) => {
+      ents.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    els.forEach((el) => { io.observe(el); });
+  }
+
+  function menus() {
+    var aberto = null, dono = null;
+    function fechar(foco) {
+      if (!aberto) return; aberto.removeAttribute("data-open");
+      if (dono) { dono.setAttribute("aria-expanded", "false"); if (foco) dono.focus(); }
+      aberto = null; dono = null;
+    }
+    document.addEventListener("click", (e) => {
+      var t = e.target instanceof Element ? e.target : null; if (!t) return;
+      var btn = t.closest("[data-menu]");
+      if (btn) {
+        const m = document.getElementById(btn.getAttribute("data-menu"));
+        if (!m) return;
+        if (aberto === m) { fechar(); return; }
+        fechar(); aberto = m; dono = btn; m.setAttribute("data-open", ""); btn.setAttribute("aria-expanded", "true");
+        const it = m.querySelector("a,button"); if (it) setTimeout(() => { it.focus(); }, 30);
+        return;
+      }
+      if (aberto && !t.closest(".menu")) fechar();
+      else if (aberto && t.closest(".menu a")) fechar();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (!aberto) return;
+      var itens = Array.prototype.slice.call(aberto.querySelectorAll("a,button"));
+      var i = itens.indexOf(document.activeElement);
+      if (e.key === "Escape") { e.preventDefault(); fechar(true); }
+      else if (e.key === "ArrowDown") { e.preventDefault(); itens[(i + 1) % itens.length].focus(); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); itens[(i - 1 + itens.length) % itens.length].focus(); }
+      else if (e.key === "Home") { e.preventDefault(); itens[0].focus(); }
+      else if (e.key === "End") { e.preventDefault(); itens[itens.length - 1].focus(); }
+    });
+  }
+
+  function iniciar() { navAdaptativa(); reveal(); menus(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar); else iniciar();
+})();
+</script>
+<script>
+(() => {
+  function ponto(tipo, titulo, texto) {
+    document.dispatchEvent(new CustomEvent('ponto:evento', { detail: { tipo: tipo, titulo: titulo, texto: texto } }));
+  }
 
   var BASE = '/api/brasil-dev-kit/v1/';
   var EPS = {
@@ -504,6 +964,22 @@ validateCnpj('12.ABC.345/01DE-35'); // { valid: true, kind: 'alphanumeric', ... 
     cnpj: { label: 'CNPJ', hint: 'Sem a barra: 12ABC34501DE35 ou 11222333000181.', value: '12ABC34501DE35', path: (v) => 'cnpj/' + encodeURIComponent(v.replace(/\//g, '')) },
     bancos: { label: 'Código do banco', hint: 'Código COMPE de 1 a 3 dígitos: 001, 260, 341.', value: '260', path: (v) => 'bancos/' + encodeURIComponent(v) },
     ddd: { label: 'DDD', hint: '2 dígitos: 11, 61 (atende DF e GO), 47.', value: '61', path: (v) => 'ddd/' + encodeURIComponent(v.replace(/[()\s]/g, '')) }
+  };
+  var AJUDA = {
+    cep: { 400: 'O CEP precisa ter 8 dígitos, com ou sem hífen. Exemplo: 01310-100.', 404: 'Esse CEP não existe na base dos provedores. Confere os números ou tenta o 01310-100.' },
+    municipios: { 400: 'Use a sigla da UF (SP, RR) ou o código IBGE de 2 dígitos (35, 14).' },
+    feriados: { 400: 'O ano precisa ter 4 dígitos, de 2024 a 2099. Exemplo: 2026.' },
+    cnpj: { 400: 'Tira a barra do CNPJ. Pode ser 12ABC34501DE35 ou 11222333000181.' },
+    bancos: { 400: 'Use o código COMPE de 1 a 3 dígitos, como 001, 260 ou 341.', 404: 'Esse código não está na lista de participantes do STR. Tenta 260 ou 341.' },
+    ddd: { 400: 'O DDD tem 2 dígitos. Tenta 11, 61 ou 47.', 404: 'Esse DDD não existe no plano da Anatel. Tenta 11, 61 ou 47.' }
+  };
+  var OK = {
+    cep: 'Repara em fonte: diz qual provedor respondeu. Manda o mesmo CEP de novo e olha o X-Cache virar HIT.',
+    municipios: 'A lista pode ser longa, então o playground mostra só os 5 primeiros. A API devolve todos.',
+    feriados: 'Cada data traz a lei ou a portaria de origem. Tenta 2030 pra ver um ano sem portaria.',
+    cnpj: 'Só valida formato e dígitos verificadores. Se quiser ver falhar, muda o último dígito.',
+    bancos: 'Veio da lista de participantes do STR. Tenta o 341 ou o 001.',
+    ddd: 'O 61 atende DF e GO. Alguns DDDs cruzam a divisa e trazem mais de uma UF.'
   };
   var current = 'cep';
   var form = document.getElementById('play');
@@ -515,59 +991,94 @@ validateCnpj('12.ABC.345/01DE-35'); // { valid: true, kind: 'alphanumeric', ... 
   var out = document.getElementById('out');
   var outS = document.getElementById('out-s');
   var outM = document.getElementById('out-m');
-  if (!form) return;
 
   function url() { return BASE + EPS[current].path(input.value.trim()); }
   function syncRoute() { route.textContent = 'GET ' + url(); }
 
-  Array.prototype.forEach.call(document.querySelectorAll('.tab'), (tab) => {
-    tab.addEventListener('click', () => {
-      current = tab.getAttribute('data-ep');
-      Array.prototype.forEach.call(document.querySelectorAll('.tab'), (t) => { t.setAttribute('aria-pressed', String(t === tab)); });
-      label.textContent = EPS[current].label;
-      hint.textContent = EPS[current].hint;
-      input.value = EPS[current].value;
-      syncRoute();
-      input.focus();
+  if (form) {
+    const tabs = document.querySelectorAll('.tab');
+    Array.prototype.forEach.call(tabs, (tab) => {
+      tab.addEventListener('click', () => {
+        current = tab.getAttribute('data-ep');
+        Array.prototype.forEach.call(tabs, (t) => { t.setAttribute('aria-pressed', String(t === tab)); });
+        label.textContent = EPS[current].label;
+        hint.textContent = EPS[current].hint;
+        input.value = EPS[current].value;
+        syncRoute();
+        input.focus();
+      });
     });
-  });
-  input.addEventListener('input', syncRoute);
+    input.addEventListener('input', syncRoute);
 
-  function shorten(data) {
-    if (Array.isArray(data) && data.length > 6) {
-      return { total: data.length, primeiros: data.slice(0, 5), nota: 'lista cortada aqui; a API devolve todos os itens' };
-    }
-    return data;
+    const shorten = (data) => {
+      if (Array.isArray(data) && data.length > 6) {
+        return { total: data.length, primeiros: data.slice(0, 5), nota: 'lista cortada aqui; a API devolve todos os itens' };
+      }
+      return data;
+    };
+
+    form.addEventListener('submit', (ev) => {
+      ev.preventDefault();
+      if (!input.value.trim()) {
+        input.focus();
+        ponto('erro', 'Campo vazio', 'Digita um valor antes de enviar. O exemplo de cada rota aparece quando você troca de aba.');
+        return;
+      }
+      var ep = current;
+      var status = 0, data = null;
+      go.disabled = true;
+      outS.className = 'status';
+      outS.textContent = 'enviando';
+      outM.textContent = '';
+      ponto('carregando', 'Consultando', 'Chamando a API de verdade...');
+      var t0 = performance.now();
+      fetch(url(), { headers: { accept: 'application/json' } })
+        .then((res) => {
+          var ms = Math.round(performance.now() - t0);
+          var cache = res.headers.get('x-cache');
+          status = res.status;
+          outS.textContent = String(res.status);
+          outS.className = 'status ' + (res.ok ? 'ok' : res.status === 429 || res.status >= 500 ? 'warn' : 'err');
+          outM.textContent = ms + ' ms' + (cache ? ' · X-Cache: ' + cache : '');
+          return res.text();
+        })
+        .then((text) => {
+          var shown;
+          try { data = JSON.parse(text); shown = JSON.stringify(shorten(data), null, 2); } catch (_e) { shown = text; }
+          out.textContent = shown;
+          if (status >= 200 && status < 300) {
+            if (ep === 'cnpj' && data && data.valid === false) {
+              ponto('info', 'CNPJ não confere', (data.message || 'Os dígitos verificadores não batem.') + ' Confere os números ou tenta 12ABC34501DE35.');
+            } else {
+              ponto('sucesso', 'Consulta feita', OK[ep]);
+            }
+          } else if (status === 429) {
+            ponto('erro', 'Muitas consultas', 'Passou de 10 por segundo. Espera 1 segundo e manda de novo.');
+          } else if (status >= 500) {
+            const cod = data?.erro?.codigo;
+            ponto('erro', 'API indisponível', cod === 'TIMEOUT' || cod === 'PROVIDER_UNAVAILABLE' ? 'Os provedores de dados estão instáveis. Tenta de novo em alguns segundos.' : 'A API não respondeu como deveria. Tenta de novo daqui a pouco.');
+          } else {
+            const ajuda = (AJUDA[ep]?.[status]) || (data?.erro?.mensagem) || 'A API recusou esse valor.';
+            ponto('erro', status === 404 ? 'Não encontrei' : 'Valor inválido', ajuda);
+          }
+        })
+        .catch(() => {
+          outS.className = 'status err';
+          outS.textContent = 'falhou';
+          out.textContent = 'Não consegui falar com a API. Confira a conexão e tente de novo.';
+          ponto('erro', 'Sem resposta', 'Não consegui falar com a API. Confere a conexão e tenta de novo.');
+        })
+        .then(() => { go.disabled = false; });
+    });
   }
 
-  form.addEventListener('submit', (ev) => {
-    ev.preventDefault();
-    if (!input.value.trim()) { input.focus(); return; }
-    go.disabled = true;
-    outS.className = 'status';
-    outS.textContent = 'enviando';
-    outM.textContent = '';
-    var t0 = performance.now();
-    fetch(url(), { headers: { accept: 'application/json' } })
-      .then((res) => {
-        var ms = Math.round(performance.now() - t0);
-        var cache = res.headers.get('x-cache');
-        outS.textContent = String(res.status);
-        outS.className = 'status ' + (res.ok ? 'ok' : res.status === 429 || res.status >= 500 ? 'warn' : 'err');
-        outM.textContent = ms + ' ms' + (cache ? ' · X-Cache: ' + cache : '');
-        return res.text();
-      })
-      .then((text) => {
-        var shown;
-        try { shown = JSON.stringify(shorten(JSON.parse(text)), null, 2); } catch (_e) { shown = text; }
-        out.textContent = shown;
-      })
-      .catch(() => {
-        outS.className = 'status err';
-        outS.textContent = 'falhou';
-        out.textContent = 'Não consegui falar com a API. Confira a conexão e tente de novo.';
-      })
-      .then(() => { go.disabled = false; });
+  var itabs = document.querySelectorAll('.itab');
+  Array.prototype.forEach.call(itabs, (tab) => {
+    tab.addEventListener('click', () => {
+      var k = tab.getAttribute('data-i');
+      Array.prototype.forEach.call(itabs, (t) => { t.setAttribute('aria-pressed', String(t === tab)); });
+      Array.prototype.forEach.call(document.querySelectorAll('[data-i-panel]'), (p) => { p.hidden = p.getAttribute('data-i-panel') !== k; });
+    });
   });
 
   var REPO = 'https://github.com/Efer-Eder/brasil-dev-kit';
@@ -663,9 +1174,7 @@ validateCnpj('12.ABC.345/01DE-35'); // { valid: true, kind: 'alphanumeric', ... 
         document.getElementById('gh-people').textContent = '';
         var foot = document.getElementById('gh-foot');
         foot.textContent = 'Veja direto em ';
-        var a = link(el('a', '', 'github.com/Efer-Eder/brasil-dev-kit'), REPO);
-        a.style.color = 'var(--text-2)';
-        foot.appendChild(a);
+        foot.appendChild(link(el('a', '', 'github.com/Efer-Eder/brasil-dev-kit'), REPO));
       });
   }
 
@@ -675,11 +1184,15 @@ validateCnpj('12.ABC.345/01DE-35'); // { valid: true, kind: 'alphanumeric', ... 
       if (!code || !navigator.clipboard) return;
       navigator.clipboard.writeText(code.textContent).then(() => {
         btn.textContent = 'Copiado';
+        ponto('sucesso', 'Copiado', 'Cola no terminal ou no seu código.');
         setTimeout(() => { btn.textContent = 'Copiar'; }, 1600);
+      }).catch(() => {
+        ponto('erro', 'Não consegui copiar', 'O navegador bloqueou a cópia. Seleciona o código e copia na mão.');
       });
     });
   });
 })();
 </script>
+<script src="/ponto.js?v=11" data-companion></script>
 </body>
 </html>
