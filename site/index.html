@@ -15,9 +15,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
-/* Alumínio: design das páginas públicas de efer.online (sem React).
-   Fonte: design.md do repo efer-online-site. Copie este arquivo para a página
-   (inline ou como arquivo próprio) e use as classes abaixo. */
 
 :root {
   color-scheme: light;
@@ -27,7 +24,7 @@
   --blue: #0066CC; --blue-hover: #0077ED; --blue-press: #0058B0; --blue-on-dark: #2997FF;
   --blue-wash: rgba(0,102,204,0.12);
   --green: #248A3D; --orange: #C93400; --red: #D70015;
-  /* Ponto: corpo grafite, olhos no fundo, destaque roxo (a cor dele) */
+
   --accent: #7377F0; --text-1: #1D1D1F; --text-2: #6E6E73; --text-3: #86868B;
 
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", system-ui, sans-serif;
@@ -70,7 +67,6 @@ code, pre, kbd, .mono { font-family: var(--mono); font-variant-numeric: tabular-
 .skip { position: absolute; left: -999px; top: 8px; z-index: 100; }
 .skip:focus { left: 12px; }
 
-/* Tipografia */
 .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
 .t-hero { font-size: clamp(48px, 7vw, 80px); line-height: 1.05; letter-spacing: -0.015em; font-weight: 700; margin: 0; }
 .t-h1 { font-size: clamp(40px, 5vw, 56px); line-height: 1.07; letter-spacing: -0.005em; font-weight: 600; margin: 0; }
@@ -79,7 +75,6 @@ code, pre, kbd, .mono { font-family: var(--mono); font-variant-numeric: tabular-
 .t-lead { font-size: clamp(19px, 2vw, 21px); line-height: 1.38; letter-spacing: 0.011em; color: var(--ink-2); }
 .t-caption { font-size: 12px; color: var(--ink-2); }
 
-/* Layout */
 .wrap { max-width: 980px; margin: 0 auto; padding: 0 22px; }
 .wrap-wide { max-width: 1200px; margin: 0 auto; padding: 0 22px; }
 .section { padding: 120px 0; }
@@ -91,7 +86,6 @@ code, pre, kbd, .mono { font-family: var(--mono); font-variant-numeric: tabular-
 @media (max-width: 834px) { .grid { grid-template-columns: 1fr; gap: 12px; } }
 @media (max-width: 734px) { .wrap, .wrap-wide { padding: 0 16px; } .section { padding: 80px 0; } .hero { padding: 112px 0 56px; } }
 
-/* Material: vidro líquido */
 .glass {
   position: relative; isolation: isolate;
   background-color: var(--glass-fill);
@@ -125,7 +119,6 @@ code, pre, kbd, .mono { font-family: var(--mono); font-variant-numeric: tabular-
   .glass { background-color: rgb(255 255 255 / 0.96); backdrop-filter: none; -webkit-backdrop-filter: none; }
 }
 
-/* Botões */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   height: 44px; padding: 0 18px; border-radius: var(--r-pill); border: 0; cursor: pointer;
@@ -147,7 +140,6 @@ code, pre, kbd, .mono { font-family: var(--mono); font-variant-numeric: tabular-
 .btn[disabled], .btn[aria-disabled="true"] { color: var(--ink-3); cursor: default; }
 .btn-filled:hover { box-shadow: var(--glass-shadow), 0 6px 22px rgb(0 102 204 / 0.35); }
 
-/* Barra de navegação flutuante */
 .nav-wrap { position: fixed; top: 12px; left: 0; right: 0; z-index: 20; display: flex; justify-content: center; padding: 0 12px; pointer-events: none; }
 .nav {
   pointer-events: auto; width: 100%; max-width: 980px; height: 52px; border-radius: var(--r-pill);
@@ -156,12 +148,19 @@ code, pre, kbd, .mono { font-family: var(--mono); font-variant-numeric: tabular-
 }
 .nav .brand { font-weight: 600; font-size: 15px; color: var(--ink); margin-right: auto; text-decoration: none; }
 .nav .brand b { color: var(--accent); }
+.nav .brand { display: inline-flex; align-items: center; gap: 9px; white-space: nowrap; }
+.nav:has(.brand .mark) { padding-left: 8px; }
+.nav .brand .mark { position: relative; flex: none; width: 28px; height: 28px; border-radius: 9px; background: var(--ink); color: #F5F5F7; display: grid; place-items: center; font-size: 16px; font-weight: 600; line-height: 1; padding-bottom: 2px; }
+.nav .brand .mark::after { content: ""; position: absolute; right: -3px; bottom: -3px; width: 8px; height: 8px; border-radius: 50%; background: #7377F0; box-shadow: 0 0 0 2px var(--bg); transition: opacity .3s; }
+.nav .brand .dim { color: var(--ink-3); font-weight: 500; }
+.nav-dark .nav .brand .mark, .sec-dark .nav .brand .mark { background: #F5F5F7; color: #1D1D1F; }
+.nav-dark .nav .brand .mark::after, .sec-dark .nav .brand .mark::after { box-shadow: 0 0 0 2px #1C1C1E; }
+.nav-dark .nav .brand .dim, .sec-dark .nav .brand .dim { color: #A1A1A6; }
 .nav a.nav-link { font-size: 13px; color: var(--ink); opacity: 0.8; padding: 8px 12px; border-radius: var(--r-pill); text-decoration: none; transition: opacity .16s, background-color .16s; }
 .nav a.nav-link:hover, .nav a.nav-link[aria-current] { opacity: 1; background: rgb(0 0 0 / 0.07); }
 .nav-dark .nav a.nav-link:hover, .sec-dark .nav a.nav-link:hover { background: rgb(255 255 255 / 0.12); }
 @media (max-width: 734px) { .nav .nav-link { display: none; } }
 
-/* Menu suspenso */
 .menu {
   position: absolute; min-width: 220px; padding: 6px; border-radius: var(--r-menu); z-index: 40;
   transform-origin: var(--origem, top right); scale: 0.6; opacity: 0; pointer-events: none;
@@ -175,7 +174,6 @@ code, pre, kbd, .mono { font-family: var(--mono); font-variant-numeric: tabular-
 .menu a:hover, .menu button:hover, .menu a:focus-visible { background: rgb(0 0 0 / 0.06); text-decoration: none; }
 .menu hr { border: 0; border-top: 0.5px solid var(--line); margin: 4px 8px; }
 
-/* Lista agrupada */
 .list { border-radius: var(--r-card); overflow: hidden; padding: 0; margin: 0; list-style: none; }
 .list > li > a, .list > li > .row, .list > .row {
   display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 14px 20px;
@@ -186,7 +184,6 @@ code, pre, kbd, .mono { font-family: var(--mono); font-variant-numeric: tabular-
 .list a:active { background: var(--glass-fill-press); }
 .list .chev { margin-left: auto; color: var(--ink-3); }
 
-/* Segmentado / abas */
 .seg { display: inline-flex; gap: 2px; padding: 3px; border-radius: var(--r-pill); position: relative; }
 .seg button, .seg a {
   position: relative; z-index: 1; height: 34px; padding: 0 14px; border: 0; border-radius: var(--r-pill);
@@ -198,7 +195,6 @@ code, pre, kbd, .mono { font-family: var(--mono); font-variant-numeric: tabular-
   box-shadow: 0 2px 8px rgb(0 0 0 / 0.08), inset 0 0 0 0.5px rgb(45 48 53 / 0.18);
 }
 
-/* Campos */
 .field {
   height: 44px; border-radius: var(--r-pill); padding: 0 18px; border: 0; width: 100%;
   font: 400 17px var(--font); color: var(--ink); caret-color: var(--blue); outline: none;
@@ -207,7 +203,6 @@ code, pre, kbd, .mono { font-family: var(--mono); font-variant-numeric: tabular-
 textarea.field { height: auto; min-height: 120px; border-radius: var(--r-inner); padding: 14px 18px; resize: vertical; }
 .field:focus { box-shadow: var(--glass-shadow), 0 0 0 4px rgb(0 102 204 / 0.3); }
 
-/* Card opaco */
 .card {
   position: relative; background: var(--surface); border-radius: var(--r-card); padding: 40px; overflow: hidden;
   transition: box-shadow .3s ease, translate .3s ease;
@@ -223,34 +218,26 @@ textarea.field { height: auto; min-height: 120px; border-radius: var(--r-inner);
 .sec-dark .card { background: #2C2C2E; }
 @media (max-width: 734px) { .card { padding: 24px; } }
 
-/* Chips e status */
 .chip { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 12px; border-radius: var(--r-pill); font-size: 12px; font-weight: 600; color: var(--ink); }
 .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); flex: none; }
 .dot.warn { background: var(--orange); } .dot.err { background: var(--red); }
 
-/* Código */
 pre.code {
   background: #1D1D1F; color: #F5F5F7; border-radius: var(--r-inner); padding: 20px 22px; overflow: auto;
   font-size: 13.5px; line-height: 1.6; letter-spacing: 0; margin: 0;
 }
 :not(pre) > code { background: rgb(0 0 0 / 0.05); padding: 2px 6px; border-radius: var(--r-sm); font-size: 0.88em; letter-spacing: 0; }
 
-/* Rodapé */
 .footer { padding: 40px 0 56px; border-top: 1px solid var(--line); font-size: 12px; color: var(--ink-2); }
 .footer a { color: var(--ink-2); }
 .footer nav { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-bottom: 14px; }
 .footer nav a { white-space: nowrap; }
 
-/* Entrada das seções (só com JS; anima sempre, pedido do Efer) */
 html.js .reveal { opacity: 0; translate: 0 24px; transition: opacity .6s var(--ease), translate .6s var(--ease); }
 html.js .reveal.in { opacity: 1; translate: 0 0; }
 
-/* Balão do Ponto em vidro (copiado do hub; não muda o JS dele) */
-/* ---------- Ponto de vidro ----------
-   O ponto.js é o mesmo de todas as páginas; aqui só o balão, os botões e as
-   falas dele ganham o material de vidro líquido. O corpo roxo não muda. */
 html body .ponto-bal {
-  background: rgb(255 255 255 / 0.72);
+  background: rgb(255 255 255 / 0.9);
   -webkit-backdrop-filter: blur(28px) saturate(1.9);
   backdrop-filter: blur(28px) saturate(1.9) brightness(1.04);
   border: 0;
@@ -293,13 +280,12 @@ html body .ponto-bal .pa.col button { border-radius: 14px; padding: 12px 14px; }
 html body .ponto-bal .px { border-radius: 999px; color: var(--ink-3); }
 html body .ponto-bal .px:hover { background: rgb(0 0 0 / 0.06); color: var(--ink); }
 html body .ponto-bal.mini { padding: 10px 14px; font-size: 14px; color: var(--ink-2); border-radius: 999px; }
+html body .ponto-bal.mini.tip { border-radius: 22px; }
 html body .ponto-bal.mini b { color: var(--ink); font-weight: 600; }
 html body .ponto-say { font: 600 19px/1.4 var(--font); letter-spacing: -0.02em; color: var(--ink); }
 html body .ponto-say small { font: 400 13px/1.7 var(--font); letter-spacing: 0; color: var(--ink-2); }
 html body .ponto-hit:focus-visible { box-shadow: 0 0 0 4px rgb(0 102 204 / 0.35); }
 
-
-/* Campo de pergunta do Ponto, em vidro */
 html body .ponto-bal .pask {
   height: 44px; border: 0; border-radius: 999px; padding: 0 6px 0 16px;
   background: rgb(255 255 255 / 0.7);
@@ -318,8 +304,6 @@ html body .ponto-bal .psg button {
 html body .ponto-bal .psg button:hover { background: rgb(0 102 204 / 0.08); }
 html body .ponto-spot { outline-color: rgb(0 102 204 / 0.6); border-radius: 30px; }
 
-
-/* Contraste por superfície */
 .section.alt .card { background: var(--bg); }
 .sec-dark pre.code, .sec-dark .stage { background: #2C2C2E; }
 .sec-dark .seg [aria-selected="true"], .sec-dark .seg [aria-current] {
@@ -329,8 +313,6 @@ html body .ponto-spot { outline-color: rgb(0 102 204 / 0.6); border-radius: 30px
 .sec-dark .list a:hover { background: rgb(255 255 255 / 0.06); }
 .sec-dark :not(pre) > code { background: rgb(255 255 255 / 0.1); }
 
-/* ===== Rodapé padrão (modelo C, aprovado em 2026-12-03) ===== */
-/* Comuns */
 .ft-col h4 { margin: 0 0 12px; font-size: 12px; font-weight: 600; color: var(--ink); letter-spacing: -0.01em; }
 .ft-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
 .ft-col a { font-size: 13px; color: var(--ink-2); text-decoration: none; transition: color .16s; }
@@ -340,12 +322,10 @@ html body .ponto-spot { outline-color: rgb(0 102 204 / 0.6); border-radius: 30px
 .ft-legal a { color: var(--ink-2); }
 .marca-dot { color: var(--accent); }
 
-/* ===== C: Cartão de vidro ===== */
-.fc-palco { position: relative; padding: 96px 22px 28px; overflow: hidden;
-  background:
-    radial-gradient(600px 300px at 15% 20%, rgb(115 119 240 / 0.18), transparent 70%),
-    radial-gradient(700px 320px at 85% 80%, rgb(0 102 204 / 0.14), transparent 70%),
-    var(--bg); }
+.fc-palco { position: relative; isolation: isolate; padding: 96px 22px 28px; overflow: hidden; background: transparent; }
+.fc-palco::before { content: ""; position: absolute; z-index: -1; left: 50%; bottom: -120px; width: min(1100px, 92%); height: 420px; translate: -50% 0; pointer-events: none;
+  background: radial-gradient(50% 50% at 30% 55%, rgb(115 119 240 / 0.16), transparent 100%), radial-gradient(50% 50% at 72% 60%, rgb(0 102 204 / 0.12), transparent 100%);
+  filter: blur(48px); }
 .fc-card { max-width: 1160px; margin: 0 auto; border-radius: 36px; padding: 44px 48px 28px;
   --glass-fill: rgb(255 255 255 / 0.55); --glass-blur: 30px; }
 .fc-ponto { position: absolute; top: -50px; left: 56px; width: 76px; height: 76px; z-index: 3; pointer-events: none; }
@@ -355,7 +335,8 @@ html body .ponto-spot { outline-color: rgb(0 102 204 / 0.6); border-radius: 30px
 .fc-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding-bottom: 32px; border-bottom: 0.5px solid var(--line); }
 .fc-head h3 { margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.01em; }
 .fc-head p { margin: 6px 0 0; color: var(--ink-2); font-size: 15px; }
-.fc-status { display: grid; grid-template-columns: repeat(3, auto); gap: 8px; }
+.fc-status { display: flex; flex-wrap: wrap; gap: 8px; }
+.fc-status .chip { white-space: nowrap; }
 .fc-grid { display: grid; grid-template-columns: repeat(4, 1fr) 1.2fr; gap: 24px; padding: 32px 0; }
 .fc-perg { border-radius: 22px; padding: 18px; --glass-fill: rgb(255 255 255 / 0.7); }
 .fc-perg h4 { margin: 0 0 4px; font-size: 13px; font-weight: 600; }
@@ -367,11 +348,9 @@ html body .ponto-spot { outline-color: rgb(0 102 204 / 0.6); border-radius: 30px
   .fc-grid { grid-template-columns: repeat(2, 1fr); }
   .fc-card { padding: 36px 22px 22px; border-radius: 28px; }
   .fc-perg { grid-column: 1 / -1; }
-  .fc-status { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 480px) { .fc-ponto { left: 24px; } .fc-palco { padding: 80px 12px 20px; } }
 
-/* ===== Brasil Dev Kit: partes próprias da página ===== */
 svg.ic { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 .sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 html { scroll-padding-top: 84px; }
@@ -392,7 +371,6 @@ html { scroll-padding-top: 84px; }
 @media (max-width: 960px) { .grid3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .grid3 { grid-template-columns: 1fr; gap: 12px; } }
 
-/* Playground */
 .play { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px; align-items: start; }
 @media (max-width: 860px) { .play { grid-template-columns: 1fr; } }
 .play .seg { flex-wrap: wrap; border-radius: 22px; }
@@ -414,7 +392,6 @@ table.routes { width: 100%; border-collapse: collapse; font-size: 14px; min-widt
 .routes td:first-child { font: 600 12px/1.6 var(--mono); color: var(--green); }
 .routes td:nth-child(2) { font: 500 13px/1.6 var(--mono); letter-spacing: 0; white-space: nowrap; }
 
-/* SDK */
 .sdk-tabs { display: flex; justify-content: center; margin-bottom: 28px; }
 .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
 .step { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 20px; }
@@ -429,7 +406,6 @@ table.routes { width: 100%; border-collapse: collapse; font-size: 14px; min-widt
 .nota { margin: 20px 0 0; padding: 16px 20px; border-radius: var(--r-inner); background: var(--blue-wash); color: var(--ink); font-size: 15px; }
 [hidden] { display: none !important; }
 
-/* Fontes e limites */
 .card .n { display: block; font: 600 12px/1 var(--mono); color: var(--blue); margin-bottom: 14px; letter-spacing: 0; }
 .card h3 { margin: 0 0 10px; font-size: 21px; font-weight: 600; letter-spacing: 0.009em; }
 .card p { margin: 0; color: var(--ink-2); font-size: 15px; }
@@ -441,7 +417,6 @@ table.routes { width: 100%; border-collapse: collapse; font-size: 14px; min-widt
 .fact b { display: block; font: 600 clamp(28px, 3.4vw, 36px)/1.1 var(--mono); letter-spacing: -0.02em; color: var(--ink); margin-bottom: 12px; }
 .fact span { color: var(--ink-2); font-size: 15px; display: block; }
 
-/* GitHub ao vivo */
 .gh-stats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
 @media (max-width: 960px) { .gh-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 480px) { .gh-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -469,7 +444,6 @@ table.routes { width: 100%; border-collapse: collapse; font-size: 14px; min-widt
 .sk { display: inline-block; width: 60%; height: 1em; border-radius: 6px; background: rgb(0 0 0 / 0.08); animation: sk 1.4s ease-in-out infinite; }
 @keyframes sk { 50% { opacity: 0.45; } }
 
-/* Estado e perguntas */
 .state { list-style: none; margin: 0; padding: 8px 32px; }
 .state li { display: flex; align-items: baseline; gap: 16px; padding: 16px 0; border-top: 0.5px solid var(--line); }
 .state li:first-child { border-top: 0; }
@@ -510,7 +484,7 @@ code { font-family: var(--mono); }
 <div class="nav-wrap">
   <nav class="nav glass glass--host" aria-label="Principal" data-ponto="Barra do site. Volta pro início de efer.online ou pula pras seções desta página." data-ponto-title="Barra" data-ponto-hint="Toca em Perguntas pra falar comigo.">
     <span class="glass-bg" aria-hidden="true"></span>
-    <a class="brand" href="/">efer<b>.</b>online</a>
+    <a class="brand" href="/" aria-label="efer.online, página inicial"><span class="mark" aria-hidden="true" data-ponto-origin>e</span><span>efer<span class="dim">.online</span></span></a>
     <a class="nav-link" href="#api">API</a>
     <a class="nav-link" href="#sdk">SDK</a>
     <a class="nav-link" href="#fontes">Fontes</a>
@@ -758,8 +732,6 @@ validateCnpj('12.ABC.345/01DE-35'); // { valid: true, kind: 'alphanumeric', ... 
   </section>
 </main>
 
-<!-- Rodapé padrão de efer.online (modelo C). Cole antes do </body>; o CSS está no aluminio.css.
-     Atualize os selos de contagem só com números conferidos. O span data-ponto-ninho é o lugar onde o Ponto pousa. -->
 <footer class="fc-palco" data-ponto="Rodapé do site: todos os projetos, o GitHub e um atalho pra me perguntar qualquer coisa." data-ponto-title="Rodapé" data-ponto-hint="Pergunta no campo da direita.">
   <div class="fc-card glass" style="position:relative">
     <span class="fc-ponto" data-ponto-ninho aria-hidden="true"></span>
@@ -803,7 +775,6 @@ validateCnpj('12.ABC.345/01DE-35'); // { valid: true, kind: 'alphanumeric', ... 
   </div>
 </footer>
 <script>
-  /* Campo "Pergunta pro Ponto" do rodapé */
   document.querySelectorAll('[data-ponto-pergunta]').forEach((f) => {
     f.addEventListener("submit", (e) => {
       e.preventDefault();
@@ -835,10 +806,6 @@ validateCnpj('12.ABC.345/01DE-35'); // { valid: true, kind: 'alphanumeric', ... 
 </template>
 
 <script>
-/* Alumínio: interação das páginas públicas de efer.online (sem React, sem dependência).
-   Mesmo comportamento do hub: o brilho do vidro segue o cursor, botões crescem com mola,
-   cards ganham luz e inclinação, a barra escurece sobre seções escuras, seções entram
-   com fade e os menus abrem a partir do botão. Anima sempre (pedido do Efer). */
 (() => {
   "use strict";
   if (window.__aluminio) return; window.__aluminio = true;
@@ -869,7 +836,6 @@ validateCnpj('12.ABC.345/01DE-35'); // { valid: true, kind: 'alphanumeric', ... 
     el._mola = m; return m;
   }
 
-  // Hover com mouse
   function hoverMouse() {
     var botao = null, sup = null;
     function soltarBotao() {
@@ -908,7 +874,6 @@ validateCnpj('12.ABC.345/01DE-35'); // { valid: true, kind: 'alphanumeric', ... 
   }
   if (fino) hoverMouse();
 
-  // Toque: brilho no ponto do toque e mola curta
   document.addEventListener("pointerdown", (e) => {
     var b = e.target instanceof Element && e.target.closest(BOTOES);
     if (!b) return;
@@ -924,7 +889,6 @@ validateCnpj('12.ABC.345/01DE-35'); // { valid: true, kind: 'alphanumeric', ... 
     addEventListener("pointerup", up); addEventListener("pointercancel", up);
   }, { passive: true });
 
-  // Barra flutuante escurece sobre .sec-dark
   function navAdaptativa() {
     var nav = document.querySelector(".nav-wrap"); if (!nav) return;
     var pend = false;
@@ -940,7 +904,6 @@ validateCnpj('12.ABC.345/01DE-35'); // { valid: true, kind: 'alphanumeric', ... 
     conferir();
   }
 
-  // Entrada das seções
   function reveal() {
     var els = document.querySelectorAll(".reveal");
     if (!("IntersectionObserver" in window)) { els.forEach((el) => { el.classList.add("in"); }); return; }
@@ -950,7 +913,6 @@ validateCnpj('12.ABC.345/01DE-35'); // { valid: true, kind: 'alphanumeric', ... 
     els.forEach((el) => { io.observe(el); });
   }
 
-  // Menus: <button data-menu="id"> abre <div class="menu glass" id="id">
   function menus() {
     var aberto = null, dono = null;
     function fechar(foco) {
@@ -1110,7 +1072,6 @@ validateCnpj('12.ABC.345/01DE-35'); // { valid: true, kind: 'alphanumeric', ... 
     });
   }
 
-  // Instalação: npm ou código
   var itabs = document.querySelectorAll('.itab');
   Array.prototype.forEach.call(itabs, (tab) => {
     tab.addEventListener('click', () => {
@@ -1120,7 +1081,6 @@ validateCnpj('12.ABC.345/01DE-35'); // { valid: true, kind: 'alphanumeric', ... 
     });
   });
 
-  // GitHub ao vivo
   var REPO = 'https://github.com/Efer-Eder/brasil-dev-kit';
   function rel(iso) {
     var sec = Math.max(0, (Date.now() - new Date(iso).getTime()) / 1000);
