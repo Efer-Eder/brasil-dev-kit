@@ -42,7 +42,7 @@ jobs:
         shell: bash
         run: |
           # A única exceção é a linha SSI do rodapé único, que o Nginx troca antes de enviar.
-          if grep -nE '<!--|/\*|^[[:space:]]*//' site/index.html | grep -vxF '<!--# include virtual="/partes/rodape.html" -->' | grep -v ':<!--# include virtual="/partes/rodape.html" -->$' | grep .; then
+          if grep -nE '<!--|/\*|^[[:space:]]*//' site/index.html | grep -v ':<!--# include virtual="/partes/rodape.html" -->$' | grep .; then
             echo '::error::Comentário em site/index.html: a página é servida como está e apareceria no inspetor do navegador.'
             exit 1
           fi
